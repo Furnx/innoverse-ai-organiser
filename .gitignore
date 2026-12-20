@@ -42,3 +42,12 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Playwright test outputs
+playwright-report/
+test-results/
+playwright/.cache/
+
+# Vercel and generated Next files
+.vercel/
+next-env.d.ts

@@ -4,7 +4,7 @@ These instructions are for any AI coding assistant working in this repository, w
 
 This repository is for the Tech Hub Innoverse Junior Developer application mini project: a small AI-powered organiser that turns messy notes into summaries and action items, and keeps action items in one place across notes. The application closes on Friday 8 January 2027. The [job brief](docs/job-brief.md) is the source of truth for requirements. The full extracted job specification text is in [docs/job-spec.md](docs/job-spec.md), which is local only and ignored by Git.
 
-Current state: workflow scaffold, learning guide, accepted ADRs, public AI use log and an approved staged build plan in docs/plans/build-organiser.md. All open questions are resolved. No app code has been written yet.
+Current state: Stage 0 scaffold is complete: Next.js 16.5.3 App Router with TypeScript, Tailwind CSS, Vitest and Playwright smoke tests, plus the workflow scaffold, learning guide, accepted ADRs, public AI use log and approved build plan. No database schema, auth, AI features or app screens exist yet. Next plan step is Stage 1.
 
 ## At the start of every session
 
@@ -50,4 +50,22 @@ Every approved plan is saved in [docs/plans/](docs/plans/README.md) before build
 
 ## Building and testing
 
-The stack is chosen in [ADR-0001](docs/decisions/0001-choose-stack.md): Next.js with TypeScript and React. The AI provider is chosen in [ADR-0002](docs/decisions/0002-choose-ai-provider.md): Google Gemini API via AI Studio, with privacy wording revised by [ADR-0005](docs/decisions/0005-revise-note-privacy.md). Storage is [ADR-0003](docs/decisions/0003-choose-storage.md): Neon Postgres. Hosting is [ADR-0004](docs/decisions/0004-choose-hosting.md): Vercel Hobby. Accounts, demo mode and rate limiting are in [ADR-0006](docs/decisions/0006-choose-accounts-and-demo.md). Inputs and organising features are in [ADR-0007](docs/decisions/0007-choose-features-and-inputs.md). Sample note sets are in [ADR-0008](docs/decisions/0008-choose-sample-note-sets.md). AI validation and testing are in [ADR-0009](docs/decisions/0009-choose-ai-validation-and-testing.md), with Vitest unit and mocked route tests, Playwright smoke tests and manual live sample evaluation chosen. Exact setup, run and test commands will be added here and in the [README](README.md), and stack-specific checks to [CONTRIBUTING.md](CONTRIBUTING.md), once the first build plan creates the scaffold and pins the tooling.
+The stack is chosen in [ADR-0001](docs/decisions/0001-choose-stack.md): Next.js with TypeScript and React. The AI provider is chosen in [ADR-0002](docs/decisions/0002-choose-ai-provider.md): Google Gemini API via AI Studio, with privacy wording revised by [ADR-0005](docs/decisions/0005-revise-note-privacy.md). Storage is [ADR-0003](docs/decisions/0003-choose-storage.md): Neon Postgres. Hosting is [ADR-0004](docs/decisions/0004-choose-hosting.md): Vercel Hobby. Accounts, demo mode and rate limiting are in [ADR-0006](docs/decisions/0006-choose-accounts-and-demo.md). Inputs and organising features are in [ADR-0007](docs/decisions/0007-choose-features-and-inputs.md). Sample note sets are in [ADR-0008](docs/decisions/0008-choose-sample-note-sets.md). AI validation and testing are in [ADR-0009](docs/decisions/0009-choose-ai-validation-and-testing.md), with Vitest unit and mocked route tests, Playwright smoke tests and manual live sample evaluation chosen. Local setup uses Node.js 22 and npm. Run `npm install`, copy `.env.example` to `.env.local` and fill local values (never commit real values), then `npm run dev` and open http://localhost:3000. Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e` (after `npx playwright install chromium` once), and `npm run build`. Database and evaluation scripts: `npm run db:generate`, `npm run db:migrate`, `npm run eval:samples`. Update this section and the README when commands change.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

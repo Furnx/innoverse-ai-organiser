@@ -2,11 +2,11 @@
 
 How work gets from an idea to `main`. The [README](README.md) will cover setting up and running the app once the stack is chosen. [docs/next-steps.md](docs/next-steps.md) shows what is being worked on.
 
-## Before Git is initialised
+## Git setup
 
-This folder is not yet a Git repository. The owner will decide when to initialise it, create the public GitHub repository and make the first commit. Do not run `git init`, commit or push without the owner asking.
+This folder is now a Git repository. The owner runs all Git operations: branches, commits, pushes and the public GitHub repository. Do not commit or push unless the owner explicitly asks. Work on a branch other than `main` as described below.
 
-The [.gitignore](.gitignore) is already in place so `LEARNING.md` and local secrets are protected when Git is initialised.
+The [.gitignore](.gitignore) protects `LEARNING.md`, local secrets, local job spec text and test outputs.
 
 ## The workflow once the repository is on GitHub
 
@@ -38,7 +38,15 @@ The repository holds everything needed to continue. Nothing depends on chat hist
 
 ## Checks to run before pushing
 
-Checks will be added after the stack ADR and first build plan. The final repository should document how to run the app, how to run its tests, and how the chosen checks map to the Innoverse submission requirements.
+Run these local checks and make sure they pass before pushing:
+
+- `npm run lint`
+- `npm run typecheck`
+- `npm test`
+- `npm run test:e2e` (after `npx playwright install chromium` once)
+- `npm run build`
+
+Update this list as later stages add checks. The README documents setup and run instructions.
 
 ## Conventions
 
