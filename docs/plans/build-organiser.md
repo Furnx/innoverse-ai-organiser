@@ -2,7 +2,7 @@
 
 - **Status:** In progress
 - **Approved:** 2026-12-20
-- **Branch:** each stage on its own branch; current branch `feature/stage-3-ai-pipeline`
+- **Branch:** each stage on its own branch; Stage 3 merged into `main` on 2026-12-20; create the Stage 4 branch after its plan is approved
 - **Related:** [ADR-0001 to ADR-0009](../decisions/README.md), Q1 to Q8 resolved in [open questions](../open-questions.md), [job brief](../job-brief.md), [AI use log](../ai-use.md)
 
 ## Workflow rules
@@ -92,7 +92,7 @@ Build and deploy the mobile-first AI organiser described in the accepted ADRs: a
 
 ### Stage 3: AI pipeline and validation
 
-Chunk plan: [stage-3-ai-pipeline.md](stage-3-ai-pipeline.md), approved 2026-12-20, steps 1 to 8 done and answers reviewed; step 9 checks, 4 Playwright tests, commit and push done, pull request and merge next.
+Chunk plan: [stage-3-ai-pipeline.md](stage-3-ai-pipeline.md), approved 2026-12-20, status Done and merged into `main` on 2026-12-20.
 
 - [x] Gate check: owner explicitly waived all open "Check yourself" questions and "Your turn" tasks from Stages 0, 0b, 1 and 2 on 2026-12-20 to unblock Stage 3; revisit the waived learning items after project submission
 - [x] Plan Stage 3 with the owner in small, teachable steps and get explicit approval before any code; saved as [stage-3-ai-pipeline.md](stage-3-ai-pipeline.md) on 2026-12-20

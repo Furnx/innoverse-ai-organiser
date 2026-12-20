@@ -1,6 +1,6 @@
 # Plan: Stage 3, AI validation and processing pipeline
 
-- **Status:** In progress
+- **Status:** Done
 - **Approved:** 2026-12-20, by the owner
 - **Branch:** `feature/stage-3-ai-pipeline`
 - **Related:** [ADR-0009](../decisions/0009-choose-ai-validation-and-testing.md) (AI validation and testing), [ADR-0005](../decisions/0005-revise-note-privacy.md) (non-sensitive notes), [ADR-0007](../decisions/0007-choose-features-and-inputs.md) (inputs), Stage 3 in [docs/next-steps.md](../next-steps.md)
@@ -60,7 +60,7 @@ A pasted note can be sent to `POST /api/ai/process`. The route rate-limits the r
 6. [x] `POST /api/ai/process` text route in `src/app/api/ai/process/route.ts` with account and demo rate limits, global daily budget, error mapping and integration tests in `tests/integration/ai-process-route.test.ts`; added the manual smoke script `scripts/check-gemini.ts`. Verified with `npm run typecheck`, `npm run lint`, `npm test` (69 tests across 12 files) and `npm run build`; no API key or database write needed.
 7. [x] 🛠️ **Owner runs the live smoke check:** confirmed the model ID `gemini-3.5-flash-lite` in AI Studio, added the real `GEMINI_API_KEY` to `.env.local`, ran `npx tsx scripts/check-gemini.ts` and reported the draft. The draft passed validation: `extractedText: null`, a summary and two action items (Sam, 2026-12-25, medium; the team, 2026-12-21, high), with relative dates resolved from the 2026-12-20 reference date. No fix needed.
 8. [x] Updated docs, ticked the plan, updated `LEARNING.md` with code tours, concepts and lessons, and asked 2 to 5 "Check yourself" questions in chat. Answers were reviewed on 2026-12-20: Q3 and Q4 correct, Q1, Q2 and Q5 partly right with non-blocking follow-ups recorded; Stage 4 gate cleared.
-9. [ ] 🛠️ **Owner finishes the pull request:** run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` (done; also `npm run test:e2e` passed 4 Playwright tests), commit, push, open the pull request, wait for CI green and merge. Committed and pushed as `764295c`; pull request and merge pending.
+9. [x] 🛠️ **Owner finishes the pull request:** ran `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:e2e` (4 Playwright tests passed), committed as `764295c` and `d69588a`, pushed and merged the pull request into `main` on 2026-12-20.
 
 ## Verification
 
