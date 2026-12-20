@@ -92,16 +92,16 @@ Build and deploy the mobile-first AI organiser described in the accepted ADRs: a
 
 ### Stage 3: AI pipeline and validation
 
-Chunk plan: [stage-3-ai-pipeline.md](stage-3-ai-pipeline.md), approved 2026-12-20, in progress at steps 1 to 5 done and step 6 next.
+Chunk plan: [stage-3-ai-pipeline.md](stage-3-ai-pipeline.md), approved 2026-12-20, in progress at steps 1 to 8 done and owner step 9 pull request next.
 
 - [x] Gate check: owner explicitly waived all open "Check yourself" questions and "Your turn" tasks from Stages 0, 0b, 1 and 2 on 2026-12-20 to unblock Stage 3; revisit the waived learning items after project submission
 - [x] Plan Stage 3 with the owner in small, teachable steps and get explicit approval before any code; saved as [stage-3-ai-pipeline.md](stage-3-ai-pipeline.md) on 2026-12-20
 - [x] Add shared Zod draft schema in `src/lib/ai/schema.ts`: extracted text, summary, action items with nullable owner and due date, priority, priority reason and nullable project tag; owner schema tests are plan step 3
 - [x] Add Gemini schema, prompt rules and reference date injection for relative dates in `src/lib/ai/prompt.ts`, with tests in `tests/unit/ai-prompt.test.ts`
 - [x] Implement Gemini client, JSON parsing, Zod validation, one repair retry, failure types and transport errors in `src/lib/ai/gemini.ts` and `src/lib/ai/service.ts`, with mocked tests in `tests/unit/ai-gemini.test.ts` and `tests/unit/ai-service.test.ts`
-- [ ] Implement `POST /api/ai/process` for pasted text with session or demo access, rate limits and no database writes
-- [ ] Verify: fixtures for malformed JSON, wrapped JSON, impossible dates, blank descriptions, missing fields, retry once and rejection without saving
-- [ ] Update `docs/ai-use.md`
+- [x] Implement `POST /api/ai/process` for pasted text with session or demo access, rate limits and no database writes in `src/app/api/ai/process/route.ts`, with mocked integration tests in `tests/integration/ai-process-route.test.ts` and manual smoke script `scripts/check-gemini.ts`
+- [x] Verify: fixtures for malformed JSON, wrapped JSON, impossible dates, blank descriptions, missing fields, retry once and rejection without saving covered in unit and integration tests; live smoke with real `gemini-3.5-flash-lite` returned a valid draft on 2026-12-20
+- [x] Update `docs/ai-use.md`
 
 ### Stage 4: Core account notes flow
 

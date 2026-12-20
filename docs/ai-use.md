@@ -12,6 +12,32 @@ The owner's private learning guide stays out of this repository. No secrets, API
 
 ## Entries
 
+### 2026-12-20: Stage 3 live smoke check passed
+
+**Task:** Stage 3 plan step 7, owner live smoke check against real Gemini.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash; owner ran `npx tsx scripts/check-gemini.ts` with `gemini-3.5-flash-lite` and a real `GEMINI_API_KEY` from `.env.local`.
+
+**AI contribution:** provided the smoke script and reviewed the returned draft; no code fix was needed.
+
+**Owner contribution:** confirmed the model ID in AI Studio, set the real key locally without sharing it, and ran the script on a fictional Project Bluebird note containing "next Friday" and "tomorrow".
+
+**Result:** structured JSON passed validation. `extractedText` was `null` for pasted text, the summary covered the checklist and budget review, and two action items came back: "Send the launch checklist" (owner Sam, due 2026-12-25, medium, reason required for upcoming launch planning, tag Project Bluebird) and "Review the budget" (owner the team, due 2026-12-21, high, reason scheduled for tomorrow, tag Project Bluebird). Relative dates resolved against the 2026-12-20 reference date. No API key, raw request or raw response was logged into the repository.
+
+**Checks:** automated checks stayed at 69 tests across 12 files, lint, typecheck and build green. Step 8 docs and 5 "Check yourself" questions follow; step 9 is the owner's pull request.
+
+### 2026-12-20: Stage 3 process route and smoke script
+
+**Task:** Stage 3 plan step 6: `POST /api/ai/process` text route with rate limits, error mapping, integration tests and manual live smoke script.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash; Next.js 16 route handlers; `@google/genai`.
+
+**AI contribution:** added `src/app/api/ai/process/route.ts`. It validates JSON body `{ text }` (trimmed, non-empty, max 20,000 characters), resolves session user id or falls back to demo IP, applies `noteProcessAccount` or `noteProcessDemo` plus `aiGlobalDaily` through `enforceRateLimit`, creates the Gemini client and calls `processNoteText`. It returns 200 `{ draft }`, 400 for invalid bodies, 429 with `Retry-After` when a limit is hit, 502 for `invalid_ai_output`, 503 for `provider_unavailable` or missing client configuration, and never imports or calls note or action item write helpers. Added `tests/integration/ai-process-route.test.ts` with 13 tests covering account and demo limits, both 429 cases, six invalid body shapes, 502, 503 from provider and 503 from missing config, plus no writes. Added `scripts/check-gemini.ts`, which loads `.env.local` quietly, prints the model ID and validated draft JSON, and never prints the API key.
+
+**Owner decisions:** followed approved plan D1 to D4. Live smoke check is owner step 7.
+
+**Checks:** `npm test` passes 69 tests across 12 files; `npm run lint`, `npm run typecheck` and `npm run build` pass (the build lists `/api/ai/process` as a dynamic route). No real API key, live Gemini call, database change or note write in automated checks.
+
 ### 2026-12-20: Stage 3 Gemini client and service
 
 **Task:** Stage 3 plan step 5: Gemini client in `src/lib/ai/gemini.ts` and validation service in `src/lib/ai/service.ts` with mocked tests.
