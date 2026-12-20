@@ -2,7 +2,7 @@
 
 This repository is the mini project for the Tech Hub Innoverse Junior Developer application.
 
-Current status: early build. All decisions are recorded in [docs/decisions/](docs/decisions/README.md), all open questions are resolved, and the staged build plan is approved in [docs/plans/build-organiser.md](docs/plans/build-organiser.md). [docs/ai-use.md](docs/ai-use.md) records how AI is being used. Stages 0 to 2 are merged: scaffold, CI, Neon schema and applied migration, data helpers, rate limiter, username accounts, login UI and protected app shell. Stage 3 AI validation and processing pipeline is in progress in [its chunk plan](docs/plans/stage-3-ai-pipeline.md): schema, owner schema tests, prompt rules and Gemini response schema are done; the Gemini client, service and route are next, with a live smoke check in owner step 7.
+Current status: early build. All decisions are recorded in [docs/decisions/](docs/decisions/README.md), all open questions are resolved, and the staged build plan is approved in [docs/plans/build-organiser.md](docs/plans/build-organiser.md). [docs/ai-use.md](docs/ai-use.md) records how AI is being used. Stages 0 to 2 are merged: scaffold, CI, Neon schema and applied migration, data helpers, rate limiter, username accounts, login UI and protected app shell. Stage 3 AI validation and processing pipeline is in progress in [its chunk plan](docs/plans/stage-3-ai-pipeline.md): schema, owner schema tests, prompt rules, Gemini client and service are done; the process route, smoke script and live smoke check are next.
 
 ## What it will do
 

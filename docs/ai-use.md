@@ -12,6 +12,18 @@ The owner's private learning guide stays out of this repository. No secrets, API
 
 ## Entries
 
+### 2026-12-20: Stage 3 Gemini client and service
+
+**Task:** Stage 3 plan step 5: Gemini client in `src/lib/ai/gemini.ts` and validation service in `src/lib/ai/service.ts` with mocked tests.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash; `@google/genai` 3.12.0.
+
+**AI contribution:** added the Gemini client wrapper using `GoogleGenAI.generateContent` with `responseMimeType: "application/json"` and the existing `GEMINI_RESPONSE_SCHEMA`; reads `GEMINI_API_KEY` and `GEMINI_MODEL_ID` (default `gemini-3.5-flash-lite`) lazily, accepts an injected SDK for tests, and returns response text. Added the service that parses JSON strictly, validates with `noteDraftSchema`, builds a repair prompt with the validation errors and previous response, retries once, and throws `AiProcessingError` with typed codes `invalid_ai_output` or `provider_unavailable`. Added `tests/unit/ai-gemini.test.ts` and `tests/unit/ai-service.test.ts` covering model defaults and env override, request config, missing API key, valid drafts, extra fields stripped, malformed and wrapped JSON, impossible dates, blank descriptions, missing summary, retry success, retry failure, and transport failure on first and retry calls.
+
+**Owner decisions:** followed approved plan D1 to D4. No new decisions.
+
+**Checks:** `npm test` passes 56 tests across 11 files; `npm run lint` and `npm run typecheck` pass. No API key, live Gemini call, database change or route in this step.
+
 ### 2026-12-20: Stage 3 schema tests reviewed and prompt rules added
 
 **Task:** Stage 3 plan steps 3 (owner-written schema tests) and 4 (prompt rules and Gemini response schema).

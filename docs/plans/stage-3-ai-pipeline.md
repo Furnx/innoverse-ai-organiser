@@ -42,7 +42,8 @@ A pasted note can be sent to `POST /api/ai/process`. The route rate-limits the r
 | `scripts/check-gemini.ts` | Manual smoke script the owner runs once with a real key |
 | `tests/unit/ai-schema.test.ts` | Owner-written schema tests (plan step 3) |
 | `tests/unit/ai-prompt.test.ts` | Prompt rule tests |
-| `tests/unit/ai-service.test.ts` | Mocked Gemini tests: valid, malformed, retry success, retry failure, transport failure |
+| `tests/unit/ai-gemini.test.ts` | Gemini client tests: model default and env override, structured JSON request config, empty response and missing API key |
+| `tests/unit/ai-service.test.ts` | Mocked service tests: valid, extra fields, malformed and wrapped JSON, impossible date, blank description, missing summary, retry success, retry failure, transport failure |
 | `tests/integration/ai-process-route.test.ts` | Mocked route tests: success, invalid body 400, rate limit 429, invalid AI 502, no note writes |
 
 **Changed:** `docs/plans/build-organiser.md` (tick steps), `docs/next-steps.md`, `docs/ai-use.md`, `LEARNING.md`. No database migration changes expected.
@@ -55,7 +56,7 @@ A pasted note can be sent to `POST /api/ai/process`. The route rate-limits the r
 2. [x] Draft schema and types in `src/lib/ai/schema.ts`.
 3. [x] 🛠️ **Owner writes `tests/unit/ai-schema.test.ts`:** valid draft, missing owner and date as `null`, trimming, empty action items allowed, blank description rejected, wrong types rejected, impossible date rejected, limits enforced. The AI provides the test list, reviews the owner's code like a pull request, and fixes the schema if the tests find gaps. Owner tests pass (8 tests, 33 overall); two review cleanups were fixed and lint is clean; no schema gaps found.
 4. [x] Prompt rules and Gemini response schema in `src/lib/ai/prompt.ts`, with tests for the injected date and the no-invented-owner/date instructions.
-5. [ ] Gemini client and service in `src/lib/ai/gemini.ts` and `src/lib/ai/service.ts`: structured JSON, Zod validation, one repair retry, typed failures and mocked tests.
+5. [x] Gemini client and service in `src/lib/ai/gemini.ts` and `src/lib/ai/service.ts`: structured JSON, Zod validation, one repair retry, typed failures and mocked tests. Verified with `npm test` (56 tests across 11 files), `npm run lint` and `npm run typecheck`; no API key or database change needed.
 6. [ ] `POST /api/ai/process` text route with rate limits, error mapping and integration tests; add the manual smoke script `scripts/check-gemini.ts`.
 7. [ ] 🛠️ **Owner runs the live smoke check:** confirm the model ID in AI Studio, add `GEMINI_API_KEY` to `.env.local`, run `npx tsx scripts/check-gemini.ts`, and report the draft or errors. The AI reviews the result and fixes issues.
 8. [ ] Update docs, tick the plan, update `LEARNING.md` with code tours, concepts and lessons, and ask 2 to 5 "Check yourself" questions in chat.
