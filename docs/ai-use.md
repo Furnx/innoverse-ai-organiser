@@ -12,6 +12,18 @@ The owner's private learning guide stays out of this repository. No secrets, API
 
 ## Entries
 
+### 2026-12-20: CI typecheck failure and fix
+
+**Task:** fix the failing GitHub Actions typecheck step on the first CI run.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash.
+
+**What happened:** CI failed at `npm run typecheck` with `src/app/layout.tsx(9,50): error TS2304: Cannot find name 'LayoutProps'`. Locally Next.js had generated `.next/types` during `next dev` and `next build`. The clean CI checkout had no generated types, and typecheck ran before build.
+
+**Fix:** changed the `typecheck` script in `package.json` to `next typegen && tsc --noEmit`, so Next.js route types are generated before TypeScript checks. This also supports future `PageProps` and `LayoutProps` helpers.
+
+**Checks:** deleted `.next` to simulate a clean checkout, then ran `npm run typecheck` (passed), `npm run lint` (passed), `npm test` (1 passed), `npm run build` (passed) and `npm run test:e2e` (1 passed with Playwright Chromium). Owner needs to commit and push for the CI rerun.
+
 ### 2026-12-20: CI pipeline added
 
 **Task:** add continuous integration on a separate branch before Stage 1.

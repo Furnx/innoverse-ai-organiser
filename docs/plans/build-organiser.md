@@ -55,7 +55,7 @@ Build and deploy the mobile-first AI organiser described in the accepted ADRs: a
 
 - [x] Add `.github/workflows/ci.yml` running on pushes to `main` and pull requests
 - [x] Run `npm ci`, lint, typecheck, unit tests, production build, Playwright Chromium install and browser smoke tests on Ubuntu with Node 22
-- [x] Verify YAML parses and local commands pass; the first GitHub Actions run will be checked after the owner pushes the branch
+- [ ] Verify YAML parses and local commands pass; the first GitHub Actions run failed at typecheck on a clean checkout because Next.js generated route types were missing. Fixed by running `next typegen` before `tsc` in the `typecheck` script; check the next CI run passes after the owner pushes the fix
 - [x] Update `docs/ai-use.md` with this stage entry
 
 ### Stage 1: Database schema and helpers

@@ -6,19 +6,19 @@ Last updated: 2026-12-20.
 
 ## Resume here
 
-- **Last done (2026-12-20):** Added GitHub Actions CI workflow `.github/workflows/ci.yml` and Stage 0b to [docs/plans/build-organiser.md](plans/build-organiser.md) on branch `chore/github-actions-ci`. Workflow YAML parsed; the Stage 0 local checks all passed. First GitHub Actions run is pending owner commit, push and pull request.
+- **Last done (2026-12-20):** Added GitHub Actions CI workflow `.github/workflows/ci.yml` and Stage 0b to [docs/plans/build-organiser.md](plans/build-organiser.md) on branch `chore/github-actions-ci`. The first CI run failed at typecheck because Next.js generated `LayoutProps` types do not exist on a clean checkout before `next typegen` or build. Fixed locally by changing `npm run typecheck` to `next typegen && tsc --noEmit`; typecheck, lint, unit test, build and browser smoke tests all pass locally after deleting `.next`.
 - **Earlier (2026-12-20):** Completed Stage 0 scaffold and tooling, merged Stage 0 PR #1 into `main`, and created the public repository at https://github.com/Furnx/innoverse-ai-organiser.
-- **Now (2026-12-20):** Stage 0b CI workflow ready locally, uncommitted on `chore/github-actions-ci`. Stage 1 database schema not started.
-- **Next action:** Owner reviews, commits and pushes `chore/github-actions-ci`, opens a pull request and checks the CI run passes. Then update `feature/stage-1-database` from `main` and start Stage 1: Drizzle schema, migrations, database client, ownership-scoped helpers and persistent rate limiter. Applying the migration needs the owner's Neon `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in `.env.local`.
+- **Now (2026-12-20):** CI typecheck fix is uncommitted on `chore/github-actions-ci`. The pull request cannot merge until CI reruns green. Stage 1 database schema not started.
+- **Next action:** Owner commits and pushes the `package.json` typecheck fix to `chore/github-actions-ci`, waits for GitHub Actions to pass, then merges the CI pull request. Then update `feature/stage-1-database` from `main` and start Stage 1: Drizzle schema, migrations, database client, ownership-scoped helpers and persistent rate limiter. Applying the migration needs the owner's Neon `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in `.env.local`.
 - **Why:** The mini project must run and be submitted with a public GitHub repository, README and at least three sample note sets by Friday 8 January 2027. The owner is applying for the Innoverse Junior Developer role.
-- **Blocked:** Nothing technical for writing Stage 1 code; applying the Neon migration waits for local Neon connection values. CI merge waits on the owner pushing the branch and the first GitHub Actions run.
+- **Blocked:** CI pull request waits on the owner pushing the typecheck fix and the rerun passing. Applying the Stage 1 Neon migration waits for local Neon connection values.
 
 ## Where things stand
 
 - Workflow files exist: [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [README.md](../README.md), `.gitignore`, this file, [docs/job-brief.md](job-brief.md), [docs/job-spec.md](job-spec.md) (local only, gitignored), [docs/plans/README.md](plans/README.md), [docs/plans/build-organiser.md](plans/build-organiser.md), [docs/ai-use.md](ai-use.md), [docs/decisions/README.md](decisions/README.md), [docs/decisions/template.md](decisions/template.md), [docs/open-questions.md](open-questions.md), the nine ADRs and the gitignored [LEARNING.md](../LEARNING.md).
 - Stage 0 scaffold exists: `package.json`, `package-lock.json`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.mts`, `playwright.config.ts`, `.env.example`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `tests/unit/home.test.tsx` and `e2e/smoke.spec.ts`.
-- CI workflow exists on the current branch: `.github/workflows/ci.yml`, added as Stage 0b.
-- Approved build plan: [docs/plans/build-organiser.md](plans/build-organiser.md), approved 2026-12-20, in progress. Stages 0 and 0b are ticked off; Stage 1 is next.
+- CI workflow exists on the current branch: `.github/workflows/ci.yml`, added as Stage 0b. First GitHub Actions run failed at typecheck due to missing generated Next.js route types; the `package.json` typecheck script fix is uncommitted locally.
+- Approved build plan: [docs/plans/build-organiser.md](plans/build-organiser.md), approved 2026-12-20, in progress. Stage 0 is ticked off; Stage 0b verification is pending a green CI run; Stage 1 is next.
 - Public AI use log: [docs/ai-use.md](ai-use.md). It records tools, AI contribution, owner decisions and corrections, and checks at each stage. The owner's private learning guide stays gitignored.
 - Decisions recorded:
   - [ADR-0001](decisions/0001-choose-stack.md): Next.js with TypeScript and React, full-stack web app, browser UI, live link first.
