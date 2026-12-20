@@ -2,7 +2,7 @@
 
 This repository is the mini project for the Tech Hub Innoverse Junior Developer application.
 
-Current status: early build. The stack, AI provider, privacy wording, storage, hosting, accounts, demo mode, rate limiting, inputs, organising features, sample note sets and AI validation and testing decisions are recorded in [docs/decisions/](docs/decisions/README.md). All open questions are resolved, the first staged build plan is approved in [docs/plans/build-organiser.md](docs/plans/build-organiser.md), and [docs/ai-use.md](docs/ai-use.md) records how AI is being used. Stage 0 scaffold and CI are complete; Stage 1 database schema and helpers exist locally awaiting the Neon migration. App features are not built yet.
+Current status: early build. All decisions are recorded in [docs/decisions/](docs/decisions/README.md), all open questions are resolved, and the staged build plan is approved in [docs/plans/build-organiser.md](docs/plans/build-organiser.md). [docs/ai-use.md](docs/ai-use.md) records how AI is being used. Stages 0 to 2 are complete locally: scaffold, CI, Neon schema and applied migration, data helpers, rate limiter, username accounts, login UI and protected app shell. AI pipeline and note features are next.
 
 ## What it will do
 
@@ -25,7 +25,7 @@ The app uses the Google Gemini API free tier, so notes, photos and audio must be
 The Stage 0 scaffold uses Node.js 22 and npm.
 
 1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill in local values. Real values never go in the repository. Database migrations need the Neon pooled `DATABASE_URL` and direct `DATABASE_URL_UNPOOLED` strings.
+2. Copy `.env.example` to `.env.local` and fill in local values. Real values never go in the repository. Database migrations need the Neon pooled `DATABASE_URL` and direct `DATABASE_URL_UNPOOLED` strings. Generate a real `BETTER_AUTH_SECRET` with `npx auth@latest secret` and set `BETTER_AUTH_URL` to the app URL, for example `http://localhost:3000` locally.
 3. Run `npm run db:migrate` to apply migrations to Neon. Run `npm run db:generate` after changing the Drizzle schema.
 4. `npm run dev` and open http://localhost:3000.
 

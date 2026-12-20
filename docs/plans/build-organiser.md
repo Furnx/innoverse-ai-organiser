@@ -2,8 +2,20 @@
 
 - **Status:** In progress
 - **Approved:** 2026-12-20
-- **Branch:** `feature/build-organiser`
+- **Branch:** each stage on its own branch; current branch `feature/stage-2-auth`
 - **Related:** [ADR-0001 to ADR-0009](../decisions/README.md), Q1 to Q8 resolved in [open questions](../open-questions.md), [job brief](../job-brief.md), [AI use log](../ai-use.md)
+
+## Workflow rules
+
+The owner's learning workflow applies to every stage below, with the same gate and task rules as findIT and Qonda:
+
+- **The gate (option B):** a new stage's or step's building (its first code step) does not start until the previous work's "Check yourself" questions and practice tasks are done, or the owner explicitly waives them. Planning can go ahead. "To revisit" never blocks.
+- **This file is the roadmap, not permission to code:** for each stage, investigate and teach the owner first, then propose a small step-sized plan and wait for explicit approval before writing code.
+- **Code that ships is the owner's 🛠️ step unless they ask otherwise:** the build waits at that step, and no AI writes shipped code unless the owner explicitly asks.
+- **Small chunks:** build one small readable piece at a time, explain important code as you go, run checks, then ask 2 to 5 understanding questions in chat and let the owner answer first. Update `LEARNING.md` and `docs/ai-use.md` in the same turn.
+- **Stage boundaries:** never start the next stage automatically. Report what changed and wait for the owner.
+
+**Note:** Stage 2 was built in one AI batch before this gate was written into the repository. The owner accepted it as done on 2026-12-20 and chose to move on. Stages 3 onward follow these rules strictly.
 
 ## Goal
 
@@ -55,7 +67,7 @@ Build and deploy the mobile-first AI organiser described in the accepted ADRs: a
 
 - [x] Add `.github/workflows/ci.yml` running on pushes to `main` and pull requests
 - [x] Run `npm ci`, lint, typecheck, unit tests, production build, Playwright Chromium install and browser smoke tests on Ubuntu with Node 22
-- [ ] Verify YAML parses and local commands pass; the first GitHub Actions run failed at typecheck on a clean checkout because Next.js generated route types were missing. Fixed by running `next typegen` before `tsc` in the `typecheck` script; check the next CI run passes after the owner pushes the fix
+- [x] Verify YAML parses and local commands pass; first GitHub Actions run failed at typecheck on a clean checkout, fixed with `next typegen` before `tsc` in the `typecheck` script; rerun passed and PR #2 was merged
 - [x] Update `docs/ai-use.md` with this stage entry
 
 ### Stage 1: Database schema and helpers
@@ -70,16 +82,18 @@ Build and deploy the mobile-first AI organiser described in the accepted ADRs: a
 
 ### Stage 2: Accounts and access control
 
-- [ ] Configure Better Auth username plugin, Drizzle adapter, placeholder internal email, minimum passcode length 8 and session cookies
-- [ ] Add server session helpers and `proxy.ts` optimistic redirect
-- [ ] Add rate-limited sign-up, sign-in and sign-out server actions or routes with tests
-- [ ] Build `/login` with sign-in and sign-up tabs, no-recovery notice, non-sensitive warning and Try the demo button
-- [ ] Build protected app shell and navigation
-- [ ] Verify: mocked route tests for signed-out rejection, invalid credentials, rate limit 429 and session checks; Playwright smoke for sign-up, logout and login
-- [ ] Update `docs/ai-use.md`
+- [x] Configure Better Auth username plugin, Drizzle adapter, placeholder internal email, minimum passcode length 8 and session cookies
+- [x] Add server session helpers and `proxy.ts` optimistic redirect
+- [x] Add rate-limited sign-up, sign-in and sign-out server actions or routes with tests
+- [x] Build `/login` with sign-in and sign-up tabs, no-recovery notice, non-sensitive warning and Try the demo button
+- [x] Build protected app shell and navigation
+- [x] Verify: unit and mocked route tests cover validation, invalid credentials, rate limit blocking, signed-out redirect and auth route 429; Playwright UI smoke covers login tabs, warning, demo link and signed-out redirect; real sign-up, logout and login verified locally against Neon with the test user deleted afterwards
+- [x] Update `docs/ai-use.md`
 
 ### Stage 3: AI pipeline and validation
 
+- [x] Gate check: owner explicitly waived all open "Check yourself" questions and "Your turn" tasks from Stages 0, 0b, 1 and 2 on 2026-12-20 to unblock Stage 3; revisit the waived learning items after project submission
+- [ ] Plan Step 3a with the owner in small, teachable steps and get explicit approval before any code
 - [ ] Add shared Zod draft schema: extracted text, summary, action items with nullable owner and due date, priority, priority reason and nullable project tag
 - [ ] Add Gemini schema, prompt rules and reference date injection for relative dates
 - [ ] Implement Gemini client, JSON parsing, Zod validation, one repair retry, failure types and transport errors

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-4 px-6 py-12">
@@ -15,7 +17,21 @@ export default function Home() {
         This demo uses the Gemini free tier and non-sensitive notes only. Do
         not paste personal, confidential or sensitive information.
       </p>
-      <p className="text-sm text-slate-500">Build in progress: Stage 0 scaffold.</p>
+      <div className="flex flex-wrap gap-3 pt-2">
+        <Link
+          href="/login"
+          className="rounded-lg bg-teal-700 px-4 py-3 text-sm font-medium text-white"
+        >
+          Sign in or create account
+        </Link>
+        <Link
+          href="/demo"
+          className="rounded-lg border border-teal-700 px-4 py-3 text-sm font-medium text-teal-800"
+        >
+          Try the demo
+        </Link>
+      </div>
+      <p className="text-sm text-slate-500">Build in progress: Stage 2 accounts.</p>
     </main>
   );
 }
