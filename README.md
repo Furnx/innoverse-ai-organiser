@@ -2,7 +2,7 @@
 
 This repository is the mini project for the Tech Hub Innoverse Junior Developer application.
 
-Current status: early build. All decisions are recorded in [docs/decisions/](docs/decisions/README.md), all open questions are resolved, and the staged build plan is approved in [docs/plans/build-organiser.md](docs/plans/build-organiser.md). [docs/ai-use.md](docs/ai-use.md) records how AI is being used. Stages 0 to 2 are complete locally: scaffold, CI, Neon schema and applied migration, data helpers, rate limiter, username accounts, login UI and protected app shell. AI pipeline and note features are next.
+Current status: early build. All decisions are recorded in [docs/decisions/](docs/decisions/README.md), all open questions are resolved, and the staged build plan is approved in [docs/plans/build-organiser.md](docs/plans/build-organiser.md). [docs/ai-use.md](docs/ai-use.md) records how AI is being used. Stages 0 to 2 are merged: scaffold, CI, Neon schema and applied migration, data helpers, rate limiter, username accounts, login UI and protected app shell. Stage 3 AI validation and processing pipeline is complete locally in [its chunk plan](docs/plans/stage-3-ai-pipeline.md): schema, prompt rules, Gemini client, service, `POST /api/ai/process` route, mocked tests and live smoke check all pass; the pull request and merge are next.
 
 ## What it will do
 
@@ -22,7 +22,7 @@ The app uses the Google Gemini API free tier, so notes, photos and audio must be
 
 ## How to run it
 
-The Stage 0 scaffold uses Node.js 22 and npm.
+The app uses Node.js 22 and npm.
 
 1. `npm install`
 2. Copy `.env.example` to `.env.local` and fill in local values. Real values never go in the repository. Database migrations need the Neon pooled `DATABASE_URL` and direct `DATABASE_URL_UNPOOLED` strings. Generate a real `BETTER_AUTH_SECRET` with `npx auth@latest secret` and set `BETTER_AUTH_URL` to the app URL, for example `http://localhost:3000` locally.

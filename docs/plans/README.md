@@ -7,9 +7,11 @@ Plans exist so the work can be picked up by anyone, at any point: the owner work
 ## How plans are used
 
 1. A plan is proposed, discussed and approved by the owner.
-2. It is saved here as `<short-name>.md`, for example `walking-skeleton.md`, before building starts.
-3. Its steps are ticked off (`- [x]`) as they are done, in the same change as the work.
-4. The work's last change sets the plan's status to **Done**, as it will read once merged, so the main branch is never out of date. Plans are kept as a record of how the work was done.
+2. It is saved here as `<short-name>.md`, for example `stage-3-ai-pipeline.md`, on the branch of the work it describes, before building starts.
+3. Its steps are numbered. A 🛠️ marks a step the owner does, with the AI guiding and reviewing. The build waits at that step until the owner has done it, and an AI assistant does not do it for the owner unless the owner explicitly asks and the step records that. Other steps are implemented by the AI in order once the owner approves the plan.
+4. `docs/next-steps.md` names the next step number and who does it.
+5. Its steps are ticked off (`- [x]`) as they are done, in the same change as the work.
+6. The work's last change sets the plan's status to **Done**, as it will read once merged, so the main branch is never out of date. Plans are kept as a record of how the work was done.
 
 To pick up work mid-way: open the plan, read it and continue from the first unticked step.
 
@@ -33,6 +35,8 @@ What will work when this is done, in one or two sentences.
 |---|---|---|
 
 ## Steps
+
+🛠️ marks a step the owner does, with the AI guiding and then reviewing. The work waits at a 🛠️ step until the owner has done it. An AI assistant does not do it for them unless the owner asks, and then the step records that. Other steps are done by the AI in order after plan approval. `docs/next-steps.md` names the next step number and who does it.
 
 - [ ] 1. ...
 - [ ] 2. ...

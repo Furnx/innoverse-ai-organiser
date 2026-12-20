@@ -12,6 +12,82 @@ The owner's private learning guide stays out of this repository. No secrets, API
 
 ## Entries
 
+### 2026-12-20: Stage 3 live smoke check passed
+
+**Task:** Stage 3 plan step 7, owner live smoke check against real Gemini.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash; owner ran `npx tsx scripts/check-gemini.ts` with `gemini-3.5-flash-lite` and a real `GEMINI_API_KEY` from `.env.local`.
+
+**AI contribution:** provided the smoke script and reviewed the returned draft; no code fix was needed.
+
+**Owner contribution:** confirmed the model ID in AI Studio, set the real key locally without sharing it, and ran the script on a fictional Project Bluebird note containing "next Friday" and "tomorrow".
+
+**Result:** structured JSON passed validation. `extractedText` was `null` for pasted text, the summary covered the checklist and budget review, and two action items came back: "Send the launch checklist" (owner Sam, due 2026-12-25, medium, reason required for upcoming launch planning, tag Project Bluebird) and "Review the budget" (owner the team, due 2026-12-21, high, reason scheduled for tomorrow, tag Project Bluebird). Relative dates resolved against the 2026-12-20 reference date. No API key, raw request or raw response was logged into the repository.
+
+**Checks:** automated checks stayed at 69 tests across 12 files, lint, typecheck and build green. Step 8 docs and 5 "Check yourself" questions follow; step 9 is the owner's pull request.
+
+### 2026-12-20: Stage 3 process route and smoke script
+
+**Task:** Stage 3 plan step 6: `POST /api/ai/process` text route with rate limits, error mapping, integration tests and manual live smoke script.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash; Next.js 16 route handlers; `@google/genai`.
+
+**AI contribution:** added `src/app/api/ai/process/route.ts`. It validates JSON body `{ text }` (trimmed, non-empty, max 20,000 characters), resolves session user id or falls back to demo IP, applies `noteProcessAccount` or `noteProcessDemo` plus `aiGlobalDaily` through `enforceRateLimit`, creates the Gemini client and calls `processNoteText`. It returns 200 `{ draft }`, 400 for invalid bodies, 429 with `Retry-After` when a limit is hit, 502 for `invalid_ai_output`, 503 for `provider_unavailable` or missing client configuration, and never imports or calls note or action item write helpers. Added `tests/integration/ai-process-route.test.ts` with 13 tests covering account and demo limits, both 429 cases, six invalid body shapes, 502, 503 from provider and 503 from missing config, plus no writes. Added `scripts/check-gemini.ts`, which loads `.env.local` quietly, prints the model ID and validated draft JSON, and never prints the API key.
+
+**Owner decisions:** followed approved plan D1 to D4. Live smoke check is owner step 7.
+
+**Checks:** `npm test` passes 69 tests across 12 files; `npm run lint`, `npm run typecheck` and `npm run build` pass (the build lists `/api/ai/process` as a dynamic route). No real API key, live Gemini call, database change or note write in automated checks.
+
+### 2026-12-20: Stage 3 Gemini client and service
+
+**Task:** Stage 3 plan step 5: Gemini client in `src/lib/ai/gemini.ts` and validation service in `src/lib/ai/service.ts` with mocked tests.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash; `@google/genai` 3.12.0.
+
+**AI contribution:** added the Gemini client wrapper using `GoogleGenAI.generateContent` with `responseMimeType: "application/json"` and the existing `GEMINI_RESPONSE_SCHEMA`; reads `GEMINI_API_KEY` and `GEMINI_MODEL_ID` (default `gemini-3.5-flash-lite`) lazily, accepts an injected SDK for tests, and returns response text. Added the service that parses JSON strictly, validates with `noteDraftSchema`, builds a repair prompt with the validation errors and previous response, retries once, and throws `AiProcessingError` with typed codes `invalid_ai_output` or `provider_unavailable`. Added `tests/unit/ai-gemini.test.ts` and `tests/unit/ai-service.test.ts` covering model defaults and env override, request config, missing API key, valid drafts, extra fields stripped, malformed and wrapped JSON, impossible dates, blank descriptions, missing summary, retry success, retry failure, and transport failure on first and retry calls.
+
+**Owner decisions:** followed approved plan D1 to D4. No new decisions.
+
+**Checks:** `npm test` passes 56 tests across 11 files; `npm run lint` and `npm run typecheck` pass. No API key, live Gemini call, database change or route in this step.
+
+### 2026-12-20: Stage 3 schema tests reviewed and prompt rules added
+
+**Task:** Stage 3 plan steps 3 (owner-written schema tests) and 4 (prompt rules and Gemini response schema).
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash; `@google/genai` TypeScript types for the response schema.
+
+**Owner contribution:** owner wrote `tests/unit/ai-schema.test.ts` covering all eight schema cases. AI reviewed it like a pull request and asked for two cleanups: remove a leading blank line and fix an ESLint warning from unused `description` destructuring. Owner fixed both; `npm run lint` is clean and tests stayed green. No schema gaps were found.
+
+**AI contribution:** added `src/lib/ai/prompt.ts` with UTC reference date formatting, `buildSystemPrompt` (injected today's date, no-invented-owner/date rules, relative date resolution against the reference date, null on ambiguity, empty action items allowed, priority with reason, limits, note treated as data), `buildUserPrompt` wrapping the note in `<note>` tags, and `GEMINI_RESPONSE_SCHEMA` matching the Zod draft contract (shape, required fields, nullable fields, priority enum, limits). Added `tests/unit/ai-prompt.test.ts` with 7 tests. Updated plan, next steps and README.
+
+**Checks:** `npm test` passes 40 tests across 9 files; `npm run lint` and `npm run typecheck` pass. No API key, live Gemini call, database change or route in this chunk.
+
+### 2026-12-20: Stage 3 chunk plan approved and draft Zod schema
+
+**Task:** Stage 3 AI validation and processing pipeline, plan step 1 (approval) and step 2 (draft schema).
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash.
+
+**AI contribution:** proposed the Qonda-style Stage 3 chunk plan with numbered steps and owner 🛠️ steps 3, 7 and 9, saved it after owner approval in `docs/plans/stage-3-ai-pipeline.md`, and wrote `src/lib/ai/schema.ts`: Zod draft schemas and TypeScript types with the D2 limits, trimming, blank-to-null normalisation for nullable owner, due date, priority reason, project tag and extracted text, a priority enum and `isRealIsoDate` for real calendar dates. Updated `docs/next-steps.md`, `docs/plans/build-organiser.md`, `docs/ai-use.md` and the private learning guide.
+
+**Owner decisions:** approved the plan and decisions D1 to D4 as written: default `GEMINI_MODEL_ID` of `gemini-3.5-flash-lite` configurable by env; D2 draft limits; pasted text only in Stage 3; and D4 error mapping (400 invalid body, 429 rate limit with `Retry-After`, 502 invalid AI after one repair retry, 503 transport or provider failure). Step 3 is deliberately left to the owner: writing `tests/unit/ai-schema.test.ts`.
+
+**Checks:** `npm run typecheck`, `npm run lint` and `npm test` pass (25 existing tests across 7 files). Schema spot checks confirmed trimming, blank description rejection, nullable normalisation and rejection of 2024-02-30 and 2026-04-31. No API key, live Gemini call, database change or note-writing route in this chunk. Owner schema tests, prompt, Gemini client, service and route follow plan steps 3 to 6.
+
+**Mistakes caught:** earlier in the day I asked in chat who should write shipped code instead of letting the plan mark owner steps; the workflow docs and plan convention were corrected to the Qonda/findIT pattern before this plan was approved.
+
+### 2026-12-20: Chunk plan convention corrected from Qonda
+
+**Task:** align workflow rules with how findIT and Qonda actually work after reviewing `qonda/docs/plans/chunk-b-lesson-from-database.md`.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash.
+
+**What happened:** the earlier workflow fix said no AI writes shipped code unless asked, which was wrong for the Qonda pattern. Qonda plans use numbered steps where 🛠️ marks owner steps (AI guides and reviews, build waits there) and other steps are implemented by the AI in order after plan approval. `docs/next-steps.md` names the next step number and who does it.
+
+**Changes:** corrected both global instruction files, `AGENTS.md`, `LEARNING.md`, `docs/plans/README.md` and `docs/plans/build-organiser.md`; Stage 3 will now be proposed as its own chunk plan saved in `docs/plans/` with numbered steps and 🛠️ markers before building.
+
+**Checks:** both global files verified identical; local Markdown links checked. No application code changed.
+
 ### 2026-12-20: Workflow correction after comparing findIT and Qonda
 
 **Task:** fix the learning workflow before continuing after Stage 2.
