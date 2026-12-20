@@ -12,6 +12,44 @@ The owner's private learning guide stays out of this repository. No secrets, API
 
 ## Entries
 
+### 2026-12-20: Stage 3 schema tests reviewed and prompt rules added
+
+**Task:** Stage 3 plan steps 3 (owner-written schema tests) and 4 (prompt rules and Gemini response schema).
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash; `@google/genai` TypeScript types for the response schema.
+
+**Owner contribution:** owner wrote `tests/unit/ai-schema.test.ts` covering all eight schema cases. AI reviewed it like a pull request and asked for two cleanups: remove a leading blank line and fix an ESLint warning from unused `description` destructuring. Owner fixed both; `npm run lint` is clean and tests stayed green. No schema gaps were found.
+
+**AI contribution:** added `src/lib/ai/prompt.ts` with UTC reference date formatting, `buildSystemPrompt` (injected today's date, no-invented-owner/date rules, relative date resolution against the reference date, null on ambiguity, empty action items allowed, priority with reason, limits, note treated as data), `buildUserPrompt` wrapping the note in `<note>` tags, and `GEMINI_RESPONSE_SCHEMA` matching the Zod draft contract (shape, required fields, nullable fields, priority enum, limits). Added `tests/unit/ai-prompt.test.ts` with 7 tests. Updated plan, next steps and README.
+
+**Checks:** `npm test` passes 40 tests across 9 files; `npm run lint` and `npm run typecheck` pass. No API key, live Gemini call, database change or route in this chunk.
+
+### 2026-12-20: Stage 3 chunk plan approved and draft Zod schema
+
+**Task:** Stage 3 AI validation and processing pipeline, plan step 1 (approval) and step 2 (draft schema).
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash.
+
+**AI contribution:** proposed the Qonda-style Stage 3 chunk plan with numbered steps and owner 🛠️ steps 3, 7 and 9, saved it after owner approval in `docs/plans/stage-3-ai-pipeline.md`, and wrote `src/lib/ai/schema.ts`: Zod draft schemas and TypeScript types with the D2 limits, trimming, blank-to-null normalisation for nullable owner, due date, priority reason, project tag and extracted text, a priority enum and `isRealIsoDate` for real calendar dates. Updated `docs/next-steps.md`, `docs/plans/build-organiser.md`, `docs/ai-use.md` and the private learning guide.
+
+**Owner decisions:** approved the plan and decisions D1 to D4 as written: default `GEMINI_MODEL_ID` of `gemini-3.5-flash-lite` configurable by env; D2 draft limits; pasted text only in Stage 3; and D4 error mapping (400 invalid body, 429 rate limit with `Retry-After`, 502 invalid AI after one repair retry, 503 transport or provider failure). Step 3 is deliberately left to the owner: writing `tests/unit/ai-schema.test.ts`.
+
+**Checks:** `npm run typecheck`, `npm run lint` and `npm test` pass (25 existing tests across 7 files). Schema spot checks confirmed trimming, blank description rejection, nullable normalisation and rejection of 2024-02-30 and 2026-04-31. No API key, live Gemini call, database change or note-writing route in this chunk. Owner schema tests, prompt, Gemini client, service and route follow plan steps 3 to 6.
+
+**Mistakes caught:** earlier in the day I asked in chat who should write shipped code instead of letting the plan mark owner steps; the workflow docs and plan convention were corrected to the Qonda/findIT pattern before this plan was approved.
+
+### 2026-12-20: Chunk plan convention corrected from Qonda
+
+**Task:** align workflow rules with how findIT and Qonda actually work after reviewing `qonda/docs/plans/chunk-b-lesson-from-database.md`.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash.
+
+**What happened:** the earlier workflow fix said no AI writes shipped code unless asked, which was wrong for the Qonda pattern. Qonda plans use numbered steps where 🛠️ marks owner steps (AI guides and reviews, build waits there) and other steps are implemented by the AI in order after plan approval. `docs/next-steps.md` names the next step number and who does it.
+
+**Changes:** corrected both global instruction files, `AGENTS.md`, `LEARNING.md`, `docs/plans/README.md` and `docs/plans/build-organiser.md`; Stage 3 will now be proposed as its own chunk plan saved in `docs/plans/` with numbered steps and 🛠️ markers before building.
+
+**Checks:** both global files verified identical; local Markdown links checked. No application code changed.
+
 ### 2026-12-20: Workflow correction after comparing findIT and Qonda
 
 **Task:** fix the learning workflow before continuing after Stage 2.

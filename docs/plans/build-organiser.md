@@ -2,7 +2,7 @@
 
 - **Status:** In progress
 - **Approved:** 2026-12-20
-- **Branch:** each stage on its own branch; current branch `feature/stage-2-auth`
+- **Branch:** each stage on its own branch; current branch `feature/stage-3-ai-pipeline`
 - **Related:** [ADR-0001 to ADR-0009](../decisions/README.md), Q1 to Q8 resolved in [open questions](../open-questions.md), [job brief](../job-brief.md), [AI use log](../ai-use.md)
 
 ## Workflow rules
@@ -11,11 +11,11 @@ The owner's learning workflow applies to every stage below, with the same gate a
 
 - **The gate (option B):** a new stage's or step's building (its first code step) does not start until the previous work's "Check yourself" questions and practice tasks are done, or the owner explicitly waives them. Planning can go ahead. "To revisit" never blocks.
 - **This file is the roadmap, not permission to code:** for each stage, investigate and teach the owner first, then propose a small step-sized plan and wait for explicit approval before writing code.
-- **Code that ships is the owner's 🛠️ step unless they ask otherwise:** the build waits at that step, and no AI writes shipped code unless the owner explicitly asks.
+- **Plans mark who does each step:** each stage gets its own plan in `docs/plans/`, with numbered steps. A 🛠️ marks a step the owner does, with the AI guiding and reviewing. The build waits at that step until the owner does it, and the AI does not do it for them unless the owner explicitly asks and the step records that. Other steps are implemented by the AI in order once the owner approves the stage plan. `docs/next-steps.md` names the next step number and who does it.
 - **Small chunks:** build one small readable piece at a time, explain important code as you go, run checks, then ask 2 to 5 understanding questions in chat and let the owner answer first. Update `LEARNING.md` and `docs/ai-use.md` in the same turn.
 - **Stage boundaries:** never start the next stage automatically. Report what changed and wait for the owner.
 
-**Note:** Stage 2 was built in one AI batch before this gate was written into the repository. The owner accepted it as done on 2026-12-20 and chose to move on. Stages 3 onward follow these rules strictly.
+**Note:** Stage 2 was built in one AI batch before this gate was written into the repository. The owner accepted it as done on 2026-12-20 and chose to move on. Stages 3 onward follow these rules strictly, each with its own chunk plan in `docs/plans/`.
 
 ## Goal
 
@@ -92,10 +92,12 @@ Build and deploy the mobile-first AI organiser described in the accepted ADRs: a
 
 ### Stage 3: AI pipeline and validation
 
+Chunk plan: [stage-3-ai-pipeline.md](stage-3-ai-pipeline.md), approved 2026-12-20, in progress at steps 1 to 4 done and step 5 next.
+
 - [x] Gate check: owner explicitly waived all open "Check yourself" questions and "Your turn" tasks from Stages 0, 0b, 1 and 2 on 2026-12-20 to unblock Stage 3; revisit the waived learning items after project submission
-- [ ] Plan Step 3a with the owner in small, teachable steps and get explicit approval before any code
-- [ ] Add shared Zod draft schema: extracted text, summary, action items with nullable owner and due date, priority, priority reason and nullable project tag
-- [ ] Add Gemini schema, prompt rules and reference date injection for relative dates
+- [x] Plan Stage 3 with the owner in small, teachable steps and get explicit approval before any code; saved as [stage-3-ai-pipeline.md](stage-3-ai-pipeline.md) on 2026-12-20
+- [x] Add shared Zod draft schema in `src/lib/ai/schema.ts`: extracted text, summary, action items with nullable owner and due date, priority, priority reason and nullable project tag; owner schema tests are plan step 3
+- [x] Add Gemini schema, prompt rules and reference date injection for relative dates in `src/lib/ai/prompt.ts`, with tests in `tests/unit/ai-prompt.test.ts`
 - [ ] Implement Gemini client, JSON parsing, Zod validation, one repair retry, failure types and transport errors
 - [ ] Implement `POST /api/ai/process` for pasted text with session or demo access, rate limits and no database writes
 - [ ] Verify: fixtures for malformed JSON, wrapped JSON, impossible dates, blank descriptions, missing fields, retry once and rejection without saving
