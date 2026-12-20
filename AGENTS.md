@@ -4,7 +4,7 @@ These instructions are for any AI coding assistant working in this repository, w
 
 This repository is for the Tech Hub Innoverse Junior Developer application mini project: a small AI-powered organiser that turns messy notes into summaries and action items, and keeps action items in one place across notes. The application closes on Friday 8 January 2027. The [job brief](docs/job-brief.md) is the source of truth for requirements. The full extracted job specification text is in [docs/job-spec.md](docs/job-spec.md), which is local only and ignored by Git.
 
-Current state: Stage 0 scaffold and CI are complete; Stage 1 database schema, ownership-scoped data helpers, rate limiter and migration SQL are implemented locally on the feature branch, with the Neon migration pending owner connection strings. No auth, AI routes or app screens exist yet. Next plan step is Stage 2.
+Current state: Stages 0, 0b, 1 and 2 are complete locally: Next.js scaffold, CI, Neon schema and applied migration, ownership-scoped data helpers, persistent rate limiter, Better Auth username accounts, login UI, protected app shell and auth tests. The owner accepted Stage 2 on 2026-12-20 and waived all open learning items to unblock Stage 3. Workflow docs enforce the learning gate and small-step code rules. Stage 3 AI validation and processing pipeline is next and needs a step-sized plan approval before coding.
 
 ## At the start of every session
 
@@ -33,9 +33,17 @@ If the owner says they are wrapping up, check that the file reflects everything 
 
 Every approved plan is saved in [docs/plans/](docs/plans/README.md) before building starts, with a checklist of steps. Tick steps off as they are done, in the same change as the work. Someone picking up mid-way, a person or another tool, continues from the first unticked step.
 
-## Learning guide
+## Learning guide and workflow gate
 
 [LEARNING.md](LEARNING.md) is the owner's personal learning guide. It is gitignored: never commit it, and do not mention it in shared docs. Follow its maintenance note and update it in the same turn as any work that adds or changes code, files, tools or concepts. Say in your reply that you updated it.
+
+This project follows the owner's learning workflow, including the same gate and task rules as findIT and Qonda:
+
+- **The gate (option B):** a new stage's or chunk's building (its first code step) does not start until the previous work's "Check yourself" questions and practice tasks are done, or the owner explicitly waives them. Planning can continue. "To revisit" never blocks. Check "📍 Your open items" in `LEARNING.md` at the start of a session, before any building.
+- **Code that ships is a 🛠️ step in the plan:** the build waits at that step, and no AI writes shipped code unless the owner explicitly asks.
+- **Small chunks:** for non-trivial work, understand and investigate first, teach the important parts, propose a step-sized plan with files, approach, trade-offs, risks and verification, then wait for explicit approval. Build one small readable piece at a time, explain important code as you go, run the checks, and ask 2 to 5 "Check yourself" questions in chat and let the owner answer first.
+- **Stage boundaries:** never start the next stage automatically. Finish the current step, report what changed, and wait for the owner.
+- **Plan roadmap is not permission:** `docs/plans/build-organiser.md` is the overall roadmap. Each stage still needs its own step-sized plan approval before building.
 
 ## Project conventions
 

@@ -12,6 +12,30 @@ The owner's private learning guide stays out of this repository. No secrets, API
 
 ## Entries
 
+### 2026-12-20: Workflow correction after comparing findIT and Qonda
+
+**Task:** fix the learning workflow before continuing after Stage 2.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash.
+
+**What happened:** the owner compared this repository with findIT, Qonda and `C:\Users\nkosi\.claude\CLAUDE.md` and found that I had not followed the workflow faithfully: I skipped the per-chunk investigate, teach and plan cycle, wrote all of Stage 2 in one batch without explaining it as I went, asked understanding questions only in the learning guide instead of in chat, and did not enforce the findIT/Qonda gate or the rule that shipped code is the owner's plan step. The owner accepted Stage 2 as done and directed me to fix the workflow docs before continuing.
+
+**Changes:** added the gate (option B) and the three task rules to `LEARNING.md` and `AGENTS.md`; pointed the learning rules pointer at `C:\Users\nkosi\.claude\CLAUDE.md` as well as the OpenCode copy; added workflow rules and a Stage 3 gate check to `docs/plans/build-organiser.md`; blocked Stage 3 building until open items are cleared; noted that Stage 2 was accepted outside the gate and that Stages 3 onward follow small-step plans with owner approval and understanding checks in chat.
+
+**Checks:** local Markdown links checked; no code changed in this correction. The owner then waived all open learning items on 2026-12-20 so Stage 2 could be committed and merged and Stage 3 could start; the waived items remain recorded for after project submission.
+
+### 2026-12-20: Stage 2 accounts and access control
+
+**Task:** Stage 2: Better Auth username accounts, rate-limited auth actions and API routes, session helpers, proxy redirect, login UI, protected app shell and tests.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash; Better Auth 1.7.31 and Playwright Chromium.
+
+**AI contribution:** configured Better Auth with Drizzle adapter, username plugin (username only, displayUsername disabled), placeholder synthetic email (`<username>@users.invalid`), passcode minimum 8 and `nextCookies`; added username/passcode validation, auth service with IP rate-limit checks and friendly errors; wrapped Better Auth API sign-in and sign-up routes with persistent rate limiting returning 429 and Retry-After; added server session helpers, `proxy.ts` optimistic redirect, login page with sign-in/sign-up tabs, warnings, no-recovery notice and demo link; added protected `/app` layout and placeholder dashboard plus `/demo` placeholder; added unit, integration and Playwright UI tests; added CI placeholder env values so clean builds work and changed Vitest default environment to node with jsdom only for component tests.
+
+**Owner decisions:** followed ADR-0006 and the approved plan; no new decisions. Owner created the Neon project, added `.env.local` connection strings and applied the Stage 1 migration.
+
+**Checks:** `npm test` passed 25 tests across 7 files; `npm run lint`, `npm run typecheck` and `npm run build` passed; `npm run test:e2e` passed 4 Playwright Chromium UI tests; simulated clean CI with `.env.local` hidden and placeholder env values passed build and browser smoke tests. Real sign-up, sign-out and sign-in were verified locally against Neon through a temporary Playwright check, then the temporary test user was deleted. Owner should replace the placeholder `BETTER_AUTH_SECRET` and set `BETTER_AUTH_URL` locally and in Vercel before real deployment.
+
 ### 2026-12-20: Stage 1 database schema, helpers and rate limiter
 
 **Task:** Stage 1: define Drizzle schema and migrations, database client, ownership-scoped data helpers, and persistent rate limiter.

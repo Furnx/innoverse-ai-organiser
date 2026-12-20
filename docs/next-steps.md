@@ -6,20 +6,22 @@ Last updated: 2026-12-20.
 
 ## Resume here
 
-- **Last done (2026-12-20):** Completed Stage 1 on `feature/stage-1-database`: Better Auth Drizzle schema and username fields, `notes`, `action_items` and `rate_limits` tables, migration `drizzle/0000_chilly_sleepwalker.sql`, database client, ownership-scoped note and action item helpers, hashed-identifier fixed-window rate limiter with Postgres atomic upsert and unit tests. `npm test` (8 passed), lint, typecheck and build pass. Owner added Neon connection strings to `.env.local` and ran `npm run db:migrate` successfully.
-- **Earlier (2026-12-20):** Merged PR #2 adding GitHub Actions CI and the `next typegen` typecheck fix into `main`; updated `feature/stage-1-database` from `main`.
-- **Now (2026-12-20):** Stage 1 complete locally and in Neon; changes uncommitted on `feature/stage-1-database`. Stage 2 auth setup not started.
-- **Next action:** Owner commits and pushes `feature/stage-1-database`, opens the pull request and confirms CI passes. After merge, create/update a Stage 2 branch and start Stage 2: Better Auth config, session helpers, rate-limited username sign-up/sign-in/out, login UI and protected app shell.
+- **Last done (2026-12-20):** Corrected the learning workflow after comparing this repo with findIT, Qonda and `C:\Users\nkosi\.claude\CLAUDE.md`; added the gate, task rules, small-chunk rules, chat understanding checks and owner code-step rule to `LEARNING.md`, `AGENTS.md` and [docs/plans/build-organiser.md](plans/build-organiser.md). Owner accepted Stage 2 as done and waived all open learning items on 2026-12-20 to unblock Stage 3; waived items stay recorded in `LEARNING.md` for after submission.
+- **Earlier (2026-12-20):** Completed Stage 2 locally on `feature/stage-2-auth`: Better Auth username accounts, rate-limited auth actions and API route wrapper, session helpers, proxy redirect, login UI, protected `/app` shell, `/demo` placeholder and tests. All tests, lint, typecheck and build pass; real sign-up/logout/login verified against Neon; temporary user deleted.
+- **Now (2026-12-20):** Stage 2 code and workflow corrections are uncommitted on `feature/stage-2-auth`. Stage 3 AI pipeline and validation not started.
+- **Next action:** Owner commits and pushes `feature/stage-2-auth`, opens or updates the pull request, waits for CI green and merges. Then create `feature/stage-3-ai-pipeline` from updated `main` and plan Stage 3 Step 3a in small step-sized pieces with explicit approval before writing code.
 - **Why:** The mini project must run and be submitted with a public GitHub repository, README and at least three sample note sets by Friday 8 January 2027. The owner is applying for the Innoverse Junior Developer role.
-- **Blocked:** Nothing technical. Waiting for owner commit, push and CI pass before merging Stage 1 and starting Stage 2.
+- **Blocked:** Nothing technical. Stage 3 building still needs a step-sized plan approval under the new workflow; the learning gate was explicitly waived by the owner.
 
 ## Where things stand
 
 - Workflow files exist: [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [README.md](../README.md), `.gitignore`, this file, [docs/job-brief.md](job-brief.md), [docs/job-spec.md](job-spec.md) (local only, gitignored), [docs/plans/README.md](plans/README.md), [docs/plans/build-organiser.md](plans/build-organiser.md), [docs/ai-use.md](ai-use.md), [docs/decisions/README.md](decisions/README.md), [docs/decisions/template.md](decisions/template.md), [docs/open-questions.md](open-questions.md), the nine ADRs and the gitignored [LEARNING.md](../LEARNING.md).
 - Stage 0 scaffold exists: `package.json`, `package-lock.json`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.mts`, `playwright.config.ts`, `.env.example`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `tests/unit/home.test.tsx` and `e2e/smoke.spec.ts`.
 - CI workflow exists in `main`: `.github/workflows/ci.yml`, added as Stage 0b.
-- Stage 1 files exist locally: `drizzle.config.ts`, `drizzle/0000_chilly_sleepwalker.sql`, `drizzle/meta/`, `scripts/migrate.ts`, `src/db/auth-schema.ts`, `src/db/schema.ts`, `src/db/index.ts`, `src/lib/rate-limit-config.ts`, `src/lib/rate-limit.ts`, `src/lib/rate-limit-postgres.ts`, `src/lib/data/notes.ts`, `src/lib/data/action-items.ts` and `tests/unit/rate-limit.test.ts`.
-- Approved build plan: [docs/plans/build-organiser.md](plans/build-organiser.md), approved 2026-12-20, in progress. Stages 0, 0b and 1 are complete; Stage 2 is next.
+- Stage 1 files exist: `drizzle.config.ts`, `drizzle/0000_chilly_sleepwalker.sql`, `drizzle/meta/`, `scripts/migrate.ts`, `src/db/auth-schema.ts`, `src/db/schema.ts`, `src/db/index.ts`, `src/lib/rate-limit-config.ts`, `src/lib/rate-limit.ts`, `src/lib/rate-limit-postgres.ts`, `src/lib/data/notes.ts`, `src/lib/data/action-items.ts` and `tests/unit/rate-limit.test.ts`. The migration has been applied to Neon.
+- Stage 2 files exist locally: `src/lib/auth.ts`, `src/lib/auth-validation.ts`, `src/lib/auth-service.ts`, `src/lib/auth-route-rate-limit.ts`, `src/lib/rate-limit-service.ts`, `src/lib/request-ip.ts`, `src/lib/session.ts`, `src/proxy.ts`, `src/app/api/auth/[...all]/route.ts`, `src/app/login/actions.ts`, `src/app/login/LoginForm.tsx`, `src/app/login/page.tsx`, `src/app/app/layout.tsx`, `src/app/app/page.tsx`, `src/app/demo/page.tsx`, `e2e/auth-ui.spec.ts` and auth unit/integration tests.
+- Workflow gate active: a new stage's building waits until previous "Check yourself" questions and practice tasks in `LEARNING.md` are done or explicitly waived; shipped code is the owner's plan step unless they explicitly ask AI to write it; stages are built in small approved steps. The gate items from Stages 0, 0b, 1 and 2 were explicitly waived by the owner on 2026-12-20 to move to Stage 3 and remain recorded for after submission.
+- Approved build plan: [docs/plans/build-organiser.md](plans/build-organiser.md), approved 2026-12-20, in progress. Stages 0, 0b, 1 and 2 are complete and accepted; Stage 3 Step 3a is next and needs a small plan approval before coding.
 - Public AI use log: [docs/ai-use.md](ai-use.md). It records tools, AI contribution, owner decisions and corrections, and checks at each stage. The owner's private learning guide stays gitignored.
 - Decisions recorded:
   - [ADR-0001](decisions/0001-choose-stack.md): Next.js with TypeScript and React, full-stack web app, browser UI, live link first.
@@ -32,9 +34,9 @@ Last updated: 2026-12-20.
   - [ADR-0008](decisions/0008-choose-sample-note-sets.md): three fictional non-sensitive sample sets covering text, photo and audio, with a sample README.
   - [ADR-0009](decisions/0009-choose-ai-validation-and-testing.md): validation, failure handling and testing approach, including `samples/evaluation.md` for live sample results and the real AI mistake example.
 - Open questions: none. All Q1 to Q8 are resolved.
-- The Stage 0 scaffold has a basic home page, configs and smoke tests. Stage 1 database schema, migration SQL, ownership-scoped helpers and rate limiter are implemented, and the migration applied successfully to Neon. No auth, AI routes, app screens, sample files or deployment configuration exist yet.
+- The Stage 0 scaffold, Stage 1 schema/migration/rate limiter and Stage 2 accounts/login shell exist. No AI routes, note features, sample files or deployment configuration yet.
 - The owner set aside the 6 to 8 hour estimate as a planning limit so accounts, demo mode, rate limiting and the extra inputs and features can be built properly.
-- GitHub public repository: https://github.com/Furnx/innoverse-ai-organiser. `main` has PR #1 (Stage 0 scaffold and workflow docs) and PR #2 (CI workflow and typecheck fix). Current branch is `feature/stage-1-database` with uncommitted Stage 1 files. The owner runs all Git operations.
+- GitHub public repository: https://github.com/Furnx/innoverse-ai-organiser. `main` includes PR #1, PR #2 and PR #3 (Stage 1). Current branch is `feature/stage-2-auth` with uncommitted Stage 2 files. The owner runs all Git operations.
 - The owner confirmed availability to work on site in Johannesburg full time from 1 February 2027 for the Innoverse 12-month fixed-term contract.
 
 ## Application target

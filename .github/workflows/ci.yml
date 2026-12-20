@@ -13,6 +13,11 @@ jobs:
     name: Lint, typecheck, tests, build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      DATABASE_URL_UNPOOLED: postgresql://ci:ci@localhost:5432/ci
+      BETTER_AUTH_SECRET: ci-only-build-placeholder-secret-not-for-production-1234567890
+      BETTER_AUTH_URL: http://localhost:3000
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
