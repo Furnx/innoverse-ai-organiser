@@ -24,7 +24,7 @@ The owner's private learning guide stays out of this repository. No secrets, API
 
 **Result:** structured JSON passed validation. `extractedText` was `null` for pasted text, the summary covered the checklist and budget review, and two action items came back: "Send the launch checklist" (owner Sam, due 2026-12-25, medium, reason required for upcoming launch planning, tag Project Bluebird) and "Review the budget" (owner the team, due 2026-12-21, high, reason scheduled for tomorrow, tag Project Bluebird). Relative dates resolved against the 2026-12-20 reference date. No API key, raw request or raw response was logged into the repository.
 
-**Checks:** automated checks stayed at 69 tests across 12 files, lint, typecheck and build green. Step 8 docs and 5 "Check yourself" questions follow; step 9 is the owner's pull request.
+**Checks:** `npm run test:e2e` passed all 4 Playwright tests locally on 2026-12-20. Automated checks stayed at 69 tests across 12 files, lint, typecheck and build green. The 5 "Check yourself" questions were answered and reviewed: Q3 and Q4 correct, Q1, Q2 and Q5 partly right with non-blocking follow-ups in the private guide. Stage 3 branch committed and pushed as `764295c`; pull request and merge are next.
 
 ### 2026-12-20: Stage 3 process route and smoke script
 
