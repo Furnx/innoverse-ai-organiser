@@ -36,7 +36,7 @@ Checks:
 - `npm run test:e2e` (run `npx playwright install chromium` once first)
 - `npm run build`
 
-App features are added in later stages. Setup commands will be updated as database, auth, AI and deployment steps land.
+GitHub Actions runs these checks on pushes to `main` and on pull requests via `.github/workflows/ci.yml`. App features are added in later stages. Setup commands will be updated as database, auth, AI and deployment steps land.
 
 ## Decisions made and why
 

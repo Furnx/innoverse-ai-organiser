@@ -23,6 +23,7 @@ Build and deploy the mobile-first AI organiser described in the accepted ADRs: a
 | `src/app/login/`, `src/app/app/...`, `src/app/demo/...`, `src/components/` | Login, app shell, dashboard, add note, review draft, note detail, Ask, progress and media components | Mobile-first UI for phone and desktop |
 | `src/lib/media.ts`, `src/lib/calendar.ts`, `src/lib/search.ts` | Image resize, audio recording helpers, `.ics` export and keyword search helpers | Media limits, calendar export and Ask your notes |
 | `tests/unit/`, `tests/integration/`, `e2e/`, `scripts/eval-samples.ts` | Vitest, mocked route tests, Playwright smoke tests and live evaluation script | Verify validation, ownership, rate limits and browser flows |
+| `.github/workflows/ci.yml` | GitHub Actions CI workflow | Run lint, typecheck, unit tests, build and browser smoke tests on pushes and pull requests |
 | `samples/` | Three fictional samples, transcript, sample README and evaluation record | Required submission samples and honest AI mistake example |
 | `docs/ai-use.md` | Running public AI use log | Show how AI was used and checked while building |
 | `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.env.example`, `.gitignore` | Setup, commands, disclosures and secret placeholders | Run instructions, AI use summary, checks and safe defaults |
@@ -48,6 +49,13 @@ Build and deploy the mobile-first AI organiser described in the accepted ADRs: a
 - [x] Add `.env.example` placeholders and Playwright output folders to `.gitignore`
 - [x] Add a basic page and a first smoke test
 - [x] Verify: dev server starts, sample tests pass, `npm run build`, `npm run lint`, `npm run typecheck` pass
+- [x] Update `docs/ai-use.md` with this stage entry
+
+### Stage 0b: Continuous integration
+
+- [x] Add `.github/workflows/ci.yml` running on pushes to `main` and pull requests
+- [x] Run `npm ci`, lint, typecheck, unit tests, production build, Playwright Chromium install and browser smoke tests on Ubuntu with Node 22
+- [ ] Verify YAML parses and local commands pass; the first GitHub Actions run failed at typecheck on a clean checkout because Next.js generated route types were missing. Fixed by running `next typegen` before `tsc` in the `typecheck` script; check the next CI run passes after the owner pushes the fix
 - [x] Update `docs/ai-use.md` with this stage entry
 
 ### Stage 1: Database schema and helpers

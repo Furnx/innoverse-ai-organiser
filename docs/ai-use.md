@@ -12,6 +12,30 @@ The owner's private learning guide stays out of this repository. No secrets, API
 
 ## Entries
 
+### 2026-12-20: CI typecheck failure and fix
+
+**Task:** fix the failing GitHub Actions typecheck step on the first CI run.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash.
+
+**What happened:** CI failed at `npm run typecheck` with `src/app/layout.tsx(9,50): error TS2304: Cannot find name 'LayoutProps'`. Locally Next.js had generated `.next/types` during `next dev` and `next build`. The clean CI checkout had no generated types, and typecheck ran before build.
+
+**Fix:** changed the `typecheck` script in `package.json` to `next typegen && tsc --noEmit`, so Next.js route types are generated before TypeScript checks. This also supports future `PageProps` and `LayoutProps` helpers.
+
+**Checks:** deleted `.next` to simulate a clean checkout, then ran `npm run typecheck` (passed), `npm run lint` (passed), `npm test` (1 passed), `npm run build` (passed) and `npm run test:e2e` (1 passed with Playwright Chromium). Owner needs to commit and push for the CI rerun.
+
+### 2026-12-20: CI pipeline added
+
+**Task:** add continuous integration on a separate branch before Stage 1.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash.
+
+**AI contribution:** drafted `.github/workflows/ci.yml` for Ubuntu and Node 22 running `npm ci`, lint, typecheck, unit tests, production build and Playwright Chromium smoke tests on pushes to `main` and pull requests. Added Stage 0b to the plan and updated the repository docs.
+
+**Owner decisions:** chose a separate `chore/github-actions-ci` branch before database work begins.
+
+**Checks:** workflow YAML parsed successfully; the same commands passed locally during Stage 0. The first real GitHub Actions run will be checked by the owner after pushing the branch. No secrets are needed because automated tests do not call external services.
+
 ### 2026-12-20: Stage 0 scaffold and tooling
 
 **Task:** Stage 0 of the build plan: scaffold the app, install dependencies, configure tooling and add initial smoke tests.

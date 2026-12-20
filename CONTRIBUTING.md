@@ -46,7 +46,7 @@ Run these local checks and make sure they pass before pushing:
 - `npm run test:e2e` (after `npx playwright install chromium` once)
 - `npm run build`
 
-Update this list as later stages add checks. The README documents setup and run instructions.
+GitHub Actions runs the same checks (`npm ci`, lint, typecheck, unit tests, build, Playwright Chromium install and browser smoke tests) on every push and pull request through `.github/workflows/ci.yml`. Wait for the checks to pass before merging. Update this list as later stages add checks. The README documents setup and run instructions.
 
 ## Conventions
 
