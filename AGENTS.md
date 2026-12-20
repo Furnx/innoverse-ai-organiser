@@ -4,7 +4,7 @@ These instructions are for any AI coding assistant working in this repository, w
 
 This repository is for the Tech Hub Innoverse Junior Developer application mini project: a small AI-powered organiser that turns messy notes into summaries and action items, and keeps action items in one place across notes. The application closes on Friday 8 January 2027. The [job brief](docs/job-brief.md) is the source of truth for requirements. The full extracted job specification text is in [docs/job-spec.md](docs/job-spec.md), which is local only and ignored by Git.
 
-Current state: Stage 0 scaffold is complete: Next.js 16.5.3 App Router with TypeScript, Tailwind CSS, Vitest and Playwright smoke tests, plus the workflow scaffold, learning guide, accepted ADRs, public AI use log and approved build plan. No database schema, auth, AI features or app screens exist yet. Next plan step is Stage 1.
+Current state: Stage 0 scaffold and CI are complete; Stage 1 database schema, ownership-scoped data helpers, rate limiter and migration SQL are implemented locally on the feature branch, with the Neon migration pending owner connection strings. No auth, AI routes or app screens exist yet. Next plan step is Stage 2.
 
 ## At the start of every session
 
