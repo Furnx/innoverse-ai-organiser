@@ -60,12 +60,13 @@ Build and deploy the mobile-first AI organiser described in the accepted ADRs: a
 
 ### Stage 1: Database schema and helpers
 
-- [ ] Define Better Auth tables, `notes`, `action_items` and `rate_limits` in Drizzle with indexes and cascade deletes
-- [ ] Generate migrations and add a migration script using the direct connection
-- [ ] Add database client and ownership-scoped helpers requiring `userId` on every domain query
-- [ ] Add atomic Postgres fixed-window rate limiter with hashed IP keys and central limit configuration
-- [ ] Verify: migration applies to the Neon database; rate-limit tests for allow, block, reset and shared counters pass
-- [ ] Update `docs/ai-use.md`
+- [x] Define Better Auth tables, `notes`, `action_items` and `rate_limits` in Drizzle with indexes and cascade deletes
+- [x] Generate migrations and add a migration script using the direct connection
+- [x] Add database client and ownership-scoped helpers requiring `userId` on every domain query
+- [x] Add atomic Postgres fixed-window rate limiter with hashed IP keys and central limit configuration
+- [x] Verify: rate-limit tests for allow, block, reset and shared counters pass
+- [x] Verify: migration applied to the Neon database on 2026-12-20
+- [x] Update `docs/ai-use.md`
 
 ### Stage 2: Accounts and access control
 

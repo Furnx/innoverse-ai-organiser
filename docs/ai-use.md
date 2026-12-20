@@ -12,6 +12,20 @@ The owner's private learning guide stays out of this repository. No secrets, API
 
 ## Entries
 
+### 2026-12-20: Stage 1 database schema, helpers and rate limiter
+
+**Task:** Stage 1: define Drizzle schema and migrations, database client, ownership-scoped data helpers, and persistent rate limiter.
+
+**Tool:** OpenCode AI assistant, DeepSeek V4.1 Flash; Better Auth CLI via `npx auth@latest generate`.
+
+**AI contribution:** generated Better Auth core tables with the username plugin into `src/db/auth-schema.ts`; defined `notes`, `action_items` and `rate_limits` in `src/db/schema.ts`; added database client in `src/db/index.ts`, Drizzle config, migration script, ownership-scoped note and action item helpers, rate limit config, pure rate-limit logic, Postgres atomic upsert store and unit tests; generated migration `drizzle/0000_chilly_sleepwalker.sql`.
+
+**Owner decisions:** followed approved plan and ADR-0003, ADR-0006 and ADR-0009. No new decisions.
+
+**Checks:** `npm run db:generate` reported 7 tables and created the migration SQL. `npm test` passed 8 tests across 2 files, including allow, block, reset, shared counter, hashing and Postgres upsert checks. `npm run lint`, `npm run typecheck` and `npm run build` passed. The owner added the Neon connection strings to `.env.local` and ran `npm run db:migrate` successfully on 2026-12-20; Stage 1 verification complete.
+
+**Notes:** the old `@better-auth/cli` package is deprecated and frozen at 1.4.21 while installed `better-auth` is 1.7.31; the maintained CLI is `npx auth@latest generate`, which matches the library version. The CLI warned Base URL was not set during schema generation only; it was not persisted.
+
 ### 2026-12-20: CI typecheck failure and fix
 
 **Task:** fix the failing GitHub Actions typecheck step on the first CI run.

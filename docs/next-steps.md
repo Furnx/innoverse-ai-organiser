@@ -6,19 +6,20 @@ Last updated: 2026-12-20.
 
 ## Resume here
 
-- **Last done (2026-12-20):** Added GitHub Actions CI workflow `.github/workflows/ci.yml` and Stage 0b to [docs/plans/build-organiser.md](plans/build-organiser.md) on branch `chore/github-actions-ci`. The first CI run failed at typecheck because Next.js generated `LayoutProps` types do not exist on a clean checkout before `next typegen` or build. Fixed locally by changing `npm run typecheck` to `next typegen && tsc --noEmit`; typecheck, lint, unit test, build and browser smoke tests all pass locally after deleting `.next`.
-- **Earlier (2026-12-20):** Completed Stage 0 scaffold and tooling, merged Stage 0 PR #1 into `main`, and created the public repository at https://github.com/Furnx/innoverse-ai-organiser.
-- **Now (2026-12-20):** CI typecheck fix is uncommitted on `chore/github-actions-ci`. The pull request cannot merge until CI reruns green. Stage 1 database schema not started.
-- **Next action:** Owner commits and pushes the `package.json` typecheck fix to `chore/github-actions-ci`, waits for GitHub Actions to pass, then merges the CI pull request. Then update `feature/stage-1-database` from `main` and start Stage 1: Drizzle schema, migrations, database client, ownership-scoped helpers and persistent rate limiter. Applying the migration needs the owner's Neon `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in `.env.local`.
+- **Last done (2026-12-20):** Completed Stage 1 on `feature/stage-1-database`: Better Auth Drizzle schema and username fields, `notes`, `action_items` and `rate_limits` tables, migration `drizzle/0000_chilly_sleepwalker.sql`, database client, ownership-scoped note and action item helpers, hashed-identifier fixed-window rate limiter with Postgres atomic upsert and unit tests. `npm test` (8 passed), lint, typecheck and build pass. Owner added Neon connection strings to `.env.local` and ran `npm run db:migrate` successfully.
+- **Earlier (2026-12-20):** Merged PR #2 adding GitHub Actions CI and the `next typegen` typecheck fix into `main`; updated `feature/stage-1-database` from `main`.
+- **Now (2026-12-20):** Stage 1 complete locally and in Neon; changes uncommitted on `feature/stage-1-database`. Stage 2 auth setup not started.
+- **Next action:** Owner commits and pushes `feature/stage-1-database`, opens the pull request and confirms CI passes. After merge, create/update a Stage 2 branch and start Stage 2: Better Auth config, session helpers, rate-limited username sign-up/sign-in/out, login UI and protected app shell.
 - **Why:** The mini project must run and be submitted with a public GitHub repository, README and at least three sample note sets by Friday 8 January 2027. The owner is applying for the Innoverse Junior Developer role.
-- **Blocked:** CI pull request waits on the owner pushing the typecheck fix and the rerun passing. Applying the Stage 1 Neon migration waits for local Neon connection values.
+- **Blocked:** Nothing technical. Waiting for owner commit, push and CI pass before merging Stage 1 and starting Stage 2.
 
 ## Where things stand
 
 - Workflow files exist: [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [README.md](../README.md), `.gitignore`, this file, [docs/job-brief.md](job-brief.md), [docs/job-spec.md](job-spec.md) (local only, gitignored), [docs/plans/README.md](plans/README.md), [docs/plans/build-organiser.md](plans/build-organiser.md), [docs/ai-use.md](ai-use.md), [docs/decisions/README.md](decisions/README.md), [docs/decisions/template.md](decisions/template.md), [docs/open-questions.md](open-questions.md), the nine ADRs and the gitignored [LEARNING.md](../LEARNING.md).
 - Stage 0 scaffold exists: `package.json`, `package-lock.json`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.mts`, `playwright.config.ts`, `.env.example`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `tests/unit/home.test.tsx` and `e2e/smoke.spec.ts`.
-- CI workflow exists on the current branch: `.github/workflows/ci.yml`, added as Stage 0b. First GitHub Actions run failed at typecheck due to missing generated Next.js route types; the `package.json` typecheck script fix is uncommitted locally.
-- Approved build plan: [docs/plans/build-organiser.md](plans/build-organiser.md), approved 2026-12-20, in progress. Stage 0 is ticked off; Stage 0b verification is pending a green CI run; Stage 1 is next.
+- CI workflow exists in `main`: `.github/workflows/ci.yml`, added as Stage 0b.
+- Stage 1 files exist locally: `drizzle.config.ts`, `drizzle/0000_chilly_sleepwalker.sql`, `drizzle/meta/`, `scripts/migrate.ts`, `src/db/auth-schema.ts`, `src/db/schema.ts`, `src/db/index.ts`, `src/lib/rate-limit-config.ts`, `src/lib/rate-limit.ts`, `src/lib/rate-limit-postgres.ts`, `src/lib/data/notes.ts`, `src/lib/data/action-items.ts` and `tests/unit/rate-limit.test.ts`.
+- Approved build plan: [docs/plans/build-organiser.md](plans/build-organiser.md), approved 2026-12-20, in progress. Stages 0, 0b and 1 are complete; Stage 2 is next.
 - Public AI use log: [docs/ai-use.md](ai-use.md). It records tools, AI contribution, owner decisions and corrections, and checks at each stage. The owner's private learning guide stays gitignored.
 - Decisions recorded:
   - [ADR-0001](decisions/0001-choose-stack.md): Next.js with TypeScript and React, full-stack web app, browser UI, live link first.
@@ -31,9 +32,9 @@ Last updated: 2026-12-20.
   - [ADR-0008](decisions/0008-choose-sample-note-sets.md): three fictional non-sensitive sample sets covering text, photo and audio, with a sample README.
   - [ADR-0009](decisions/0009-choose-ai-validation-and-testing.md): validation, failure handling and testing approach, including `samples/evaluation.md` for live sample results and the real AI mistake example.
 - Open questions: none. All Q1 to Q8 are resolved.
-- The Stage 0 scaffold has a basic home page, configs, one Vitest unit test and one Playwright smoke test. No database schema, auth, AI features, sample files or deployment configuration exist yet.
+- The Stage 0 scaffold has a basic home page, configs and smoke tests. Stage 1 database schema, migration SQL, ownership-scoped helpers and rate limiter are implemented, and the migration applied successfully to Neon. No auth, AI routes, app screens, sample files or deployment configuration exist yet.
 - The owner set aside the 6 to 8 hour estimate as a planning limit so accounts, demo mode, rate limiting and the extra inputs and features can be built properly.
-- GitHub public repository: https://github.com/Furnx/innoverse-ai-organiser. `main` has PR #1 (Stage 0 scaffold and workflow docs). Current branch is `chore/github-actions-ci` with uncommitted CI workflow and doc changes; local branch `feature/stage-1-database` exists but must be updated from `main` after the CI PR merges. The owner runs all Git operations.
+- GitHub public repository: https://github.com/Furnx/innoverse-ai-organiser. `main` has PR #1 (Stage 0 scaffold and workflow docs) and PR #2 (CI workflow and typecheck fix). Current branch is `feature/stage-1-database` with uncommitted Stage 1 files. The owner runs all Git operations.
 - The owner confirmed availability to work on site in Johannesburg full time from 1 February 2027 for the Innoverse 12-month fixed-term contract.
 
 ## Application target
@@ -57,7 +58,7 @@ Last updated: 2026-12-20.
 - [ ] Add organising features: priority suggestion, project tags, Today plan, search and source links, Ask your notes, calendar export and progress view
 - [ ] Add at least three sample note sets to the repository (one fictional text meeting note, one handwritten weekly plan photo, one side-project voice memo with transcript)
 - [ ] Add tests or other checks for core behaviour, AI output handling, ownership isolation and rate limits
-- [ ] Add CI workflow and pass checks on GitHub Actions
+- [x] Add CI workflow and pass checks on GitHub Actions
 - [ ] Maintain the public AI use log in docs/ai-use.md at each stage
 - [ ] Write README sections: how to run it, decisions and why, how AI was used, one place AI got it wrong and what was done, improvements with more time
 - [ ] Confirm `.gitignore` and secret handling protect API keys and auth secrets; include `.env.example` with placeholders only
