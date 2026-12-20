@@ -1,0 +1,53 @@
+# Innoverse AI Organiser: notes for AI assistants
+
+These instructions are for any AI coding assistant working in this repository, whatever the tool or model. `CLAUDE.md` only points here.
+
+This repository is for the Tech Hub Innoverse Junior Developer application mini project: a small AI-powered organiser that turns messy notes into summaries and action items, and keeps action items in one place across notes. The application closes on Friday 8 January 2027. The [job brief](docs/job-brief.md) is the source of truth for requirements. The full extracted job specification text is in [docs/job-spec.md](docs/job-spec.md), which is local only and ignored by Git.
+
+Current state: workflow scaffold, learning guide, accepted ADRs, public AI use log and an approved staged build plan in docs/plans/build-organiser.md. All open questions are resolved. No app code has been written yet.
+
+## At the start of every session
+
+1. If this folder is a Git repository, check for unfinished work: run `git branch`. Any branch other than `main` is unfinished work, and its copy of `docs/next-steps.md` is the newest. If one exists and is not checked out, tell the owner and suggest switching to it.
+2. Read the **"Resume here"** box at the top of [docs/next-steps.md](docs/next-steps.md), then the rest of that file.
+3. Read any plan in progress in [docs/plans/](docs/plans/README.md) and find the first unticked step.
+4. Read [docs/open-questions.md](docs/open-questions.md), the [ADR index](docs/decisions/README.md) and [LEARNING.md](LEARNING.md) including its maintenance note and "📍 Your open items".
+5. Briefly tell the owner where things stand and what the next action is.
+
+The repository is the source of truth. Chat history may be lost, so anything needed to continue the work must be written in the repository.
+
+## Keep docs/next-steps.md current
+
+A session can end without warning, so update the file as you go rather than at the end. Update it in the same turn whenever:
+
+- a decision is made (record the decision itself in [docs/job-brief.md](docs/job-brief.md) or an [ADR](docs/decisions/README.md); next-steps.md only summarises it and links there);
+- a step of a plan starts or finishes;
+- a question is put to the owner for a decision, or the owner answers one;
+- new work or a new blocker appears.
+
+Keep the **"Resume here"** box short and accurate: the last thing done with its date, the next concrete action, why, and anything blocked. Update it in the same change as the work it describes. Keep the rest of the file a snapshot of the current state, not a log. Say in your reply when you have changed the file.
+
+If the owner says they are wrapping up, check that the file reflects everything from the session, and remind them to commit and push any branch even if the work is unfinished.
+
+## Plans
+
+Every approved plan is saved in [docs/plans/](docs/plans/README.md) before building starts, with a checklist of steps. Tick steps off as they are done, in the same change as the work. Someone picking up mid-way, a person or another tool, continues from the first unticked step.
+
+## Learning guide
+
+[LEARNING.md](LEARNING.md) is the owner's personal learning guide. It is gitignored: never commit it, and do not mention it in shared docs. Follow its maintenance note and update it in the same turn as any work that adds or changes code, files, tools or concepts. Say in your reply that you updated it.
+
+## Project conventions
+
+- Do not commit or push unless the owner explicitly asks. The owner runs Git operations.
+- When this folder becomes a Git repository, work on branches and pull requests as described in [CONTRIBUTING.md](CONTRIBUTING.md). Do not create a commit on `main` unless the owner asks.
+- The [job brief](docs/job-brief.md) is the source of truth for requirements. Do not silently expand the scope beyond the mini project.
+- Significant decisions, including every technology choice, are recorded as ADRs in [docs/decisions/](docs/decisions/README.md) before any code depends on them. List the realistic options, including less obvious ones, and compare them on fit, learning value, job relevance and trade-offs. The owner makes the decision. Do not write a recommendation into project files as the owner's preference.
+- Open questions live in [docs/open-questions.md](docs/open-questions.md), and their IDs are permanent.
+- Never commit API keys, tokens, passwords or other secrets. Use environment variables and keep `.env` files out of the repository. Keep `.env.example` free of real values.
+- Never use em dashes in responses, documents or code comments. Use commas, colons, semicolons or separate sentences instead.
+- The mini project must run with clear local instructions or a live link. It must include at least three sample note sets in the repository, keep secrets out of the repository, and have a README covering how to run it, decisions, AI use, one place the AI got it wrong and what was done, and improvements with more time.
+
+## Building and testing
+
+The stack is chosen in [ADR-0001](docs/decisions/0001-choose-stack.md): Next.js with TypeScript and React. The AI provider is chosen in [ADR-0002](docs/decisions/0002-choose-ai-provider.md): Google Gemini API via AI Studio, with privacy wording revised by [ADR-0005](docs/decisions/0005-revise-note-privacy.md). Storage is [ADR-0003](docs/decisions/0003-choose-storage.md): Neon Postgres. Hosting is [ADR-0004](docs/decisions/0004-choose-hosting.md): Vercel Hobby. Accounts, demo mode and rate limiting are in [ADR-0006](docs/decisions/0006-choose-accounts-and-demo.md). Inputs and organising features are in [ADR-0007](docs/decisions/0007-choose-features-and-inputs.md). Sample note sets are in [ADR-0008](docs/decisions/0008-choose-sample-note-sets.md). AI validation and testing are in [ADR-0009](docs/decisions/0009-choose-ai-validation-and-testing.md), with Vitest unit and mocked route tests, Playwright smoke tests and manual live sample evaluation chosen. Exact setup, run and test commands will be added here and in the [README](README.md), and stack-specific checks to [CONTRIBUTING.md](CONTRIBUTING.md), once the first build plan creates the scaffold and pins the tooling.
