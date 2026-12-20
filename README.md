@@ -22,7 +22,21 @@ The app uses the Google Gemini API free tier, so notes, photos and audio must be
 
 ## How to run it
 
-To be completed with the first working build.
+The Stage 0 scaffold uses Node.js 22 and npm.
+
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill in local values. Real values never go in the repository.
+3. `npm run dev` and open http://localhost:3000.
+
+Checks:
+
+- `npm run lint`
+- `npm run typecheck`
+- `npm test`
+- `npm run test:e2e` (run `npx playwright install chromium` once first)
+- `npm run build`
+
+App features are added in later stages. Setup commands will be updated as database, auth, AI and deployment steps land.
 
 ## Decisions made and why
 

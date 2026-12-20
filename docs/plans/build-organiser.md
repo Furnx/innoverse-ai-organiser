@@ -1,8 +1,8 @@
 # Plan: Build the AI organiser
 
-- **Status:** Approved
+- **Status:** In progress
 - **Approved:** 2026-12-20
-- **Branch:** none yet; the owner runs Git
+- **Branch:** `feature/build-organiser`
 - **Related:** [ADR-0001 to ADR-0009](../decisions/README.md), Q1 to Q8 resolved in [open questions](../open-questions.md), [job brief](../job-brief.md), [AI use log](../ai-use.md)
 
 ## Goal
@@ -41,14 +41,14 @@ Build and deploy the mobile-first AI organiser described in the accepted ADRs: a
 
 ### Stage 0: Scaffold and tooling
 
-- [ ] Owner: decide Git setup and create the branch when ready; no AI `git init`, commit or push
-- [ ] Scaffold Next.js 16 App Router app with TypeScript, Tailwind CSS and npm in this folder
-- [ ] Install dependencies: `zod`, `drizzle-orm`, `pg`, `drizzle-kit`, `better-auth`, `@google/genai`, Vitest, React Testing Library, jsdom, Playwright, `tsx`, `dotenv`
-- [ ] Add scripts: `dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:e2e`, `db:generate`, `db:migrate`, `eval:samples`
-- [ ] Add `.env.example` placeholders and Playwright output folders to `.gitignore`
-- [ ] Add a basic page and a first smoke test
-- [ ] Verify: dev server starts, sample tests pass, `npm run build`, `npm run lint`, `npm run typecheck` pass
-- [ ] Update `docs/ai-use.md` with this stage entry
+- [x] Owner: decide Git setup and create the branch when ready; no AI `git init`, commit or push
+- [x] Scaffold Next.js 16 App Router app with TypeScript, Tailwind CSS and npm in this folder
+- [x] Install dependencies: `zod`, `drizzle-orm`, `pg`, `drizzle-kit`, `better-auth`, `@google/genai`, Vitest, React Testing Library, jsdom, Playwright, `tsx`, `dotenv`
+- [x] Add scripts: `dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:e2e`, `db:generate`, `db:migrate`, `eval:samples`
+- [x] Add `.env.example` placeholders and Playwright output folders to `.gitignore`
+- [x] Add a basic page and a first smoke test
+- [x] Verify: dev server starts, sample tests pass, `npm run build`, `npm run lint`, `npm run typecheck` pass
+- [x] Update `docs/ai-use.md` with this stage entry
 
 ### Stage 1: Database schema and helpers
 

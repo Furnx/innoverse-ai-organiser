@@ -6,17 +6,18 @@ Last updated: 2026-12-20.
 
 ## Resume here
 
-- **Last done (2026-12-20):** Saved and approved the first staged build plan in [docs/plans/build-organiser.md](plans/build-organiser.md) (Stages 0 to 9) and added the public AI use log at [docs/ai-use.md](ai-use.md). No app code has been written.
-- **Earlier (2026-12-19):** Recorded [ADR-0009](decisions/0009-choose-ai-validation-and-testing.md) and [ADR-0008](decisions/0008-choose-sample-note-sets.md), resolving the final open questions Q7 and Q8.
-- **Now (2026-12-20):** Pre-build with an approved plan and a Git repository initialised. All Q1 to Q8 decisions are recorded. Stage 0 is not started.
-- **Next action:** Owner renames the branch to `main`, makes the initial commit and creates a feature branch. Then start Stage 0 scaffold and tooling in the approved plan and work through the plan checkboxes stage by stage. Update `docs/ai-use.md` at each stage.
+- **Last done (2026-12-20):** Completed Stage 0 of [docs/plans/build-organiser.md](plans/build-organiser.md): Next.js 16.5.3 App Router scaffold with TypeScript and Tailwind CSS, dependencies installed, Vitest and React Testing Library configured, Playwright and Chromium working, `.env.example` added and the first unit and browser smoke tests pass. `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e` and `npm run build` pass.
+- **Earlier (2026-12-20):** Approved the staged build plan and added [docs/ai-use.md](ai-use.md); owner created branch `feature/build-organiser`.
+- **Now (2026-12-20):** Stage 0 complete. Stage 1 database schema, helpers and rate limiter are next and not started.
+- **Next action:** Start Stage 1 in [docs/plans/build-organiser.md](plans/build-organiser.md): define the Drizzle schema for auth, notes, action items and rate limits, generate migrations, add the database client and ownership-scoped helpers, and add the persistent rate limiter. Applying the migration needs the owner's Neon `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in `.env.local`.
 - **Why:** The mini project must run and be submitted with a public GitHub repository, README and at least three sample note sets by Friday 8 January 2027. The owner is applying for the Innoverse Junior Developer role.
-- **Blocked:** Nothing technical. Waiting for the owner's initial commit and feature branch, then Stage 0 can start.
+- **Blocked:** Nothing technical. Schema code and mocked tests can start now; applying the migration waits for Neon connection values in `.env.local`.
 
 ## Where things stand
 
 - Workflow files exist: [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [README.md](../README.md), `.gitignore`, this file, [docs/job-brief.md](job-brief.md), [docs/job-spec.md](job-spec.md) (local only, gitignored), [docs/plans/README.md](plans/README.md), [docs/plans/build-organiser.md](plans/build-organiser.md), [docs/ai-use.md](ai-use.md), [docs/decisions/README.md](decisions/README.md), [docs/decisions/template.md](decisions/template.md), [docs/open-questions.md](open-questions.md), the nine ADRs and the gitignored [LEARNING.md](../LEARNING.md).
-- Approved build plan: [docs/plans/build-organiser.md](plans/build-organiser.md), approved 2026-12-20. It stages scaffold, data layer, accounts, AI validation, core notes flow, demo mode, media inputs, organising features, samples and evaluation, then hardening and deployment.
+- Stage 0 scaffold exists: `package.json`, `package-lock.json`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.mts`, `playwright.config.ts`, `.env.example`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `tests/unit/home.test.tsx` and `e2e/smoke.spec.ts`.
+- Approved build plan: [docs/plans/build-organiser.md](plans/build-organiser.md), approved 2026-12-20, in progress. Stage 0 is ticked off; Stage 1 is next.
 - Public AI use log: [docs/ai-use.md](ai-use.md). It records tools, AI contribution, owner decisions and corrections, and checks at each stage. The owner's private learning guide stays gitignored.
 - Decisions recorded:
   - [ADR-0001](decisions/0001-choose-stack.md): Next.js with TypeScript and React, full-stack web app, browser UI, live link first.
@@ -29,9 +30,9 @@ Last updated: 2026-12-20.
   - [ADR-0008](decisions/0008-choose-sample-note-sets.md): three fictional non-sensitive sample sets covering text, photo and audio, with a sample README.
   - [ADR-0009](decisions/0009-choose-ai-validation-and-testing.md): validation, failure handling and testing approach, including `samples/evaluation.md` for live sample results and the real AI mistake example.
 - Open questions: none. All Q1 to Q8 are resolved.
-- No app code, tests, dependency files, schema, sample files or deployment configuration exist yet.
+- The Stage 0 scaffold has a basic home page, configs, one Vitest unit test and one Playwright smoke test. No database schema, auth, AI features, sample files or deployment configuration exist yet.
 - The owner set aside the 6 to 8 hour estimate as a planning limit so accounts, demo mode, rate limiting and the extra inputs and features can be built properly.
-- The owner initialised a Git repository on 2026-12-20 (current branch `master`). No commits exist yet. The owner will rename it to `main`, make the initial commit and create a feature branch; the public GitHub repository is not created yet. `.gitignore` excludes `LEARNING.md`, `docs/job-spec.md` and local secrets.
+- The Git repository is on branch `feature/build-organiser`. The owner committed the workflow and planning files before Stage 0; Stage 0 changes are uncommitted. The owner runs commits, pushes and the public GitHub repository.
 - The owner confirmed availability to work on site in Johannesburg full time from 1 February 2027 for the Innoverse 12-month fixed-term contract.
 
 ## Application target
